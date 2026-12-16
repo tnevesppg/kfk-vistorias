@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bai_Jamjuree } from "next/font/google";
 import "./globals.css";
 import JsonLd from "./components/JsonLd";
+import CookieBanner from "./components/CookieBanner";
 import { BRAND, SITE_URL, empresaLd } from "@/lib/seo";
 
 const sans = Bai_Jamjuree({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <JsonLd data={empresaLd()} />
         {children}
+        <CookieBanner />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
+import { services } from "@/lib/data";
 import { Alerta, Armadilha, Erro, useEnvio } from "./useEnvio";
 
 const label = "block text-[11px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]";
@@ -10,7 +11,8 @@ const input =
 const legend = "flex items-center gap-3 text-sm text-neutral-400 lg:gap-[0.8vw] lg:text-[length:max(0.85vw,15.3px)]";
 const group = "border-t border-neutral-200 py-8 first:border-t-0 first:pt-0 lg:py-[3vw] lg:first:pt-0";
 
-const servicos = ["Inspeção predial", "Vistorias técnicas", "Avaliação e perícia", "Ainda não sei"];
+// every service of the site, in the same order as the menu, plus a way out for those who do not know yet
+const servicos = [...services.map((x) => x.title), "Ainda não sei"];
 const imoveis = ["Condomínio", "Residencial", "Comercial", "Outro"];
 
 function Field({ name, children }: { name: string; children: ReactNode }) {
@@ -137,11 +139,41 @@ export default function OrcamentoForm() {
             <span aria-hidden className="h-2 w-2 bg-sun" />
             02 · O que você precisa
           </p>
-          <fieldset className="mt-6 lg:mt-[2vw]" aria-describedby={erros.servico ? "orcamento-servico-erro" : undefined}>
-            <legend className={rotulo("servico")}>Serviço</legend>
-            <Chips name="servico" options={servicos} required invalido={!!erros.servico} marcado={valores.servico} />
-            {erro("servico")}
-          </fieldset>
+          <div className="mt-6 lg:mt-[2vw]">
+            <Field name="servico">
+              <span className={rotulo("servico")}>Serviço</span>
+              <span className="relative block">
+                <select
+                  id="servico"
+                  name="servico"
+                  required
+                  defaultValue={valores.servico ?? ""}
+                  className={`${input} cursor-pointer appearance-none pr-8 invalid:text-neutral-400 lg:pr-[2.4vw]`}
+                  {...campo("servico")}
+                >
+                  <option value="" disabled>
+                    Selecione o serviço
+                  </option>
+                  {servicos.map((o) => (
+                    <option key={o} value={o} className="text-ink">
+                      {o}
+                    </option>
+                  ))}
+                </select>
+                <svg
+                  aria-hidden
+                  viewBox="0 0 12 12"
+                  className="pointer-events-none absolute right-1 top-1/2 h-3 w-3 -translate-y-1/2 text-ink lg:h-[0.9vw] lg:min-h-3 lg:w-[0.9vw] lg:min-w-3"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                >
+                  <path d="M2 4.5 6 8.5 10 4.5" />
+                </svg>
+              </span>
+              {erro("servico")}
+            </Field>
+          </div>
           <fieldset className="mt-8 lg:mt-[2.4vw]">
             <legend className={label}>Tipo de imóvel</legend>
             <Chips name="imovel" options={imoveis} marcado={valores.imovel} />
@@ -182,7 +214,13 @@ export default function OrcamentoForm() {
                 <path d="M2 6.5 5 9.5 10 3" />
               </svg>
             </span>
-            <span>Concordo em ser contatado pela KFK Vistorias &amp; Perícias para receber a proposta. Usamos seus dados apenas para isso.</span>
+            <span>
+              Concordo em ser contatado pela KFK Vistorias &amp; Perícias para receber a proposta. Usamos seus dados apenas para isso, conforme a{" "}
+              <a href="/politica-de-privacidade" target="_blank" className="underline hover:text-brand">
+                Política de Privacidade
+              </a>
+              .
+            </span>
           </label>
           {erro("aceite")}
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-[2.4vw] lg:gap-[2vw]">

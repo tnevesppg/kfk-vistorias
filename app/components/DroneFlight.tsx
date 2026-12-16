@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { introMs } from "./Preloader";
+import { readConsent } from "@/lib/cookies";
 
 /** the Matrice 4T flies over the home page once per visit: in from the top left, hovers over the title, leaves to the right */
 const ENTER_MS = 5400;
@@ -33,6 +34,10 @@ let decided: boolean | null = null;
 function shouldFly(): boolean {
   if (decided !== null) return decided;
   if (new URLSearchParams(location.search).get("drone") === "1") return (decided = true);
+  // the visit counter is a "functional" storage: refused, the drone stays home; not decided yet, it flies without writing anything
+  const consent = readConsent();
+  if (consent && !consent.functional) return (decided = false);
+  if (!consent) return (decided = true);
   const next = () => MIN_GAP + Math.floor(Math.random() * (MAX_GAP - MIN_GAP + 1));
   try {
     const raw = localStorage.getItem(KEY);

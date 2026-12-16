@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/sobre", 0.6],
     ["/equipamentos", 0.6],
     ["/contato", 0.6],
+    ["/politica-de-privacidade", 0.3],
+    ["/politica-de-cookies", 0.3],
   ];
   return [
     ...paginas.map(([path, priority]) => ({ url: abs(path), changeFrequency: "monthly" as const, priority })),

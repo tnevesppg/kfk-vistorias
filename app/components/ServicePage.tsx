@@ -4,7 +4,6 @@ import PageShell from "./PageShell";
 import Reveal from "./Reveal";
 import AccordionItem from "./AccordionItem";
 import JsonLd from "./JsonLd";
-import { whatsappLink } from "./WhatsAppButton";
 import { ORG_ID, abs, faqLd, trilhaLd } from "@/lib/seo";
 
 const pad = "px-6 lg:px-[4.2vw]";
@@ -235,16 +234,6 @@ export default function ServicePage({ s }: { s: Servico }) {
             <Reveal variant="zoom">
               <a href="/orcamento" className="btn-sun justify-center lg:gap-[1vw] lg:px-[3vw] lg:py-[1.4vw] lg:text-[length:max(1vw,16px)]">
                 Solicitar orçamento
-              </a>
-            </Reveal>
-            <Reveal variant="zoom" delay={80}>
-              <a
-                href={whatsappLink(`Olá! Vim pelo site e gostaria de pedir um orçamento de ${s.nome}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-white/60 px-6 py-4 text-sm font-semibold uppercase tracking-[0.04em] transition-colors duration-300 hover:bg-white hover:text-ink lg:gap-[1vw] lg:px-[3vw] lg:py-[1.4vw] lg:text-[length:max(1vw,16px)]"
-              >
-                Falar pelo WhatsApp
               </a>
             </Reveal>
           </div>

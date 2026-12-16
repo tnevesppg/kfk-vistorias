@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Year from "./Year";
+import PreferenciasCookies from "./PreferenciasCookies";
 
 const QUICK: Record<string, string> = {
   "Início": "/",
@@ -51,6 +52,11 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
             <p className={`mt-3 max-w-[16rem] lg:mt-[0.8vw] lg:max-w-[18vw] ${body}`}>
               Laudos, vistorias e perícias assinados por engenheiro habilitado.
             </p>
+            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-neutral-500 lg:mt-[1.2vw] lg:gap-x-[1vw] lg:text-[length:max(0.65vw,11.7px)]">
+              <li><a href="/politica-de-privacidade" className="underline-offset-2 hover:text-ink hover:underline">Política de Privacidade</a></li>
+              <li><a href="/politica-de-cookies" className="underline-offset-2 hover:text-ink hover:underline">Política de Cookies</a></li>
+              <li><PreferenciasCookies className="underline-offset-2 hover:text-ink hover:underline" /></li>
+            </ul>
           </div>
         </div>
         {cols.map((c) => (
