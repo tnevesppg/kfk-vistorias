@@ -3,7 +3,8 @@ import { Bai_Jamjuree } from "next/font/google";
 import "./globals.css";
 import JsonLd from "./components/JsonLd";
 import CookieBanner from "./components/CookieBanner";
-import { BRAND, SITE_URL, empresaLd } from "@/lib/seo";
+import GoogleTagManager from "./components/GoogleTagManager";
+import { BRAND, BRAND_CURTO, INDEXAVEL, SITE_URL, empresaLd, siteLd } from "@/lib/seo";
 
 const sans = Bai_Jamjuree({
   variable: "--font-sans-main",
@@ -14,7 +15,8 @@ const sans = Bai_Jamjuree({
 export const metadata: Metadata = {
   // absolute base for share images and canonical URLs (lib/seo.ts: NEXT_PUBLIC_SITE_URL, else the current host)
   metadataBase: new URL(SITE_URL),
-  title: { default: BRAND, template: `%s | ${BRAND}` },
+  title: { default: BRAND, template: `%s | ${BRAND_CURTO}` },
+  robots: INDEXAVEL ? { index: true, follow: true } : { index: false, follow: false },
   applicationName: BRAND,
   formatDetection: { telephone: false },
 };
@@ -27,9 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: 'try{if(sessionStorage.getItem("kfk-intro"))document.documentElement.dataset.seen="1"}catch(e){}' }} />
       </head>
       <body>
-        <JsonLd data={empresaLd()} />
+        <JsonLd data={[empresaLd(), siteLd()]} />
         {children}
         <CookieBanner />
+        <GoogleTagManager />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { type Secao } from "../components/LegalPage";
 import { pagina } from "@/lib/seo";
+import { GTM_ID } from "@/lib/cookies";
 
 export const metadata: Metadata = pagina({
   title: "Política de Privacidade",
@@ -62,6 +63,7 @@ const secoes: Secao[] = [
         lista: [
           "Com fornecedores que mantêm o site funcionando, como a empresa de hospedagem e o serviço de e-mail que entrega as mensagens dos formulários. Eles tratam os dados em nosso nome e só para isso.",
           "Com o WhatsApp, quando você escolhe conversar por ele.",
+          ...(GTM_ID ? ["Com o Google (Tag Manager e ferramentas de medição), apenas se você permitir os cookies de estatísticas."] : []),
           "Com autoridades públicas, quando a lei ou uma ordem judicial exigir.",
         ],
       },
@@ -117,6 +119,7 @@ export default function PoliticaPrivacidadePage() {
       resumo="Usamos seus dados só para responder ao seu pedido e manter o site seguro. Não vendemos nada a ninguém."
       atualizado="16 de dezembro de 2026"
       secoes={secoes}
+      path="/politica-de-privacidade"
     />
   );
 }

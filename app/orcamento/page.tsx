@@ -3,7 +3,8 @@ import PageShell from "../components/PageShell";
 import FaixaLaudo from "../components/FaixaLaudo";
 import Reveal from "../components/Reveal";
 import OrcamentoForm from "../components/OrcamentoForm";
-import { pagina } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
+import { trilhaLd, pagina } from "@/lib/seo";
 
 export const metadata: Metadata = pagina({
   title: "Solicitar orçamento de vistoria, inspeção ou perícia",
@@ -19,6 +20,7 @@ const value = "mt-2 block text-base leading-snug hover:text-brand lg:mt-[0.5vw] 
 export default function OrcamentoPage() {
   return (
     <PageShell footerCta={false}>
+      <JsonLd data={[trilhaLd([{ nome: "Início", path: "/" }, { nome: "Orçamento", path: "/orcamento" }])]} />
       <section className={`${pad} pb-10 pt-28 lg:pb-[4vw] lg:pt-[9vw]`}>
         <p className="load-rise flex items-center gap-3 text-sm lg:gap-[0.8vw] lg:text-[length:max(0.9vw,16.2px)]">
           <a href="/" className="hover:text-brand">Início</a>

@@ -7,6 +7,14 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const BRAND = "KFK Vistorias & Perícias";
+/** short form for the <title> suffix: keeps the keyword part of the title inside Google's ~60 characters */
+export const BRAND_CURTO = "KFK Vistorias";
+
+/**
+ * Only the public domain may be indexed. Homologação and previews answer "noindex" (meta and robots.txt),
+ * so they never compete with, or duplicate, the real site. To launch: set NEXT_PUBLIC_SITE_URL=https://kfkvistorias.com.br at build time.
+ */
+export const INDEXAVEL = /^https?:\/\/(www\.)?kfkvistorias\.com\.br$/.test(SITE_URL);
 
 export const EMPRESA = {
   nome: BRAND,
@@ -54,7 +62,7 @@ export function pagina({
   type?: "website" | "article";
 }): Metadata {
   const desc = resumir(description);
-  const shareTitle = absoluteTitle ? title : `${title} | ${BRAND}`;
+  const shareTitle = absoluteTitle ? title : `${title} | ${BRAND_CURTO}`;
   // pages without their own photo share the site card (app/opengraph-image.jpg)
   const images = [
     image
@@ -65,6 +73,7 @@ export function pagina({
     title: absoluteTitle ? { absolute: title } : title,
     description: desc,
     alternates: { canonical: path },
+    robots: INDEXAVEL ? { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } } : { index: false, follow: false },
     openGraph: {
       title: shareTitle,
       description: desc,
@@ -107,9 +116,35 @@ export function empresaLd() {
       addressRegion: e.endereco.uf,
       addressCountry: e.endereco.pais,
     },
-    areaServed: { "@type": "State", name: "Rio de Janeiro" },
+    areaServed: [
+      { "@type": "City", name: "Rio de Janeiro" },
+      { "@type": "State", name: "Rio de Janeiro" },
+    ],
+    contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: e.telefone, email: e.email, availableLanguage: "pt-BR" },
     knowsAbout: ["Inspeção predial", "Vistoria técnica", "Perícia de engenharia", "Avaliação de imóveis", "Laudo técnico"],
     sameAs: [e.whatsapp],
+  };
+}
+
+export function siteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#site`,
+    url: SITE_URL,
+    name: BRAND,
+    inLanguage: "pt-BR",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** The services list as a schema.org ItemList, so the page can show as a carousel of services. */
+export function listaServicosLd(itens: { nome: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Serviços de engenharia diagnóstica no Rio de Janeiro",
+    itemListElement: itens.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.nome, url: abs(it.path) })),
   };
 }
 

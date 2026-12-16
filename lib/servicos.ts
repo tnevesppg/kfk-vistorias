@@ -15,6 +15,10 @@ export type Servico = {
   recebeImage: string;
   recebeImageAlt: string;
   faq: { q: string; a: string }[];
+  /** situations that call for this service: answers the "quando contratar" searches */
+  quando: { t: string; d: string }[];
+  /** slugs of related services, linked at the bottom of the page */
+  relacionados: string[];
   /** <title> and meta description of the page */
   seo: { title: string; description: string };
 };
@@ -78,9 +82,16 @@ export const inspecaoPredial: Servico = {
       a: "Sim. O laudo mostra o estado do prédio e as prioridades, com fotos, e dá base técnica para prestar contas e planejar o orçamento de manutenção.",
     },
   ],
+  quando: [
+    { t: "Seu prédio se enquadra na autovistoria", d: "A legislação municipal exige vistoria periódica das edificações enquadradas. Confirmamos se é o seu caso e preparamos o laudo." },
+    { t: "Fissuras, manchas ou peças soltas na fachada", d: "Sinais visíveis nem sempre mostram a causa. A inspeção separa o que é estético do que pede intervenção." },
+    { t: "Síndico novo ou prestação de contas em vista", d: "O laudo dá base técnica, com fotos e prioridades, para explicar à assembleia onde o dinheiro da manutenção precisa ir." },
+    { t: "Antes de reformar, vender ou planejar a manutenção", d: "Saber o estado real do prédio evita surpresa na obra e ajuda a montar um orçamento realista." },
+  ],
+  relacionados: ["laudo-estrutural", "laudo-de-infiltracao", "vistoria-com-drone"],
   seo: {
-    title: "Autovistoria e Inspeção Predial no Rio de Janeiro (NBR 16747)",
-    description: "Autovistoria e inspeção predial no Rio de Janeiro conforme a NBR 16747: estrutura, fachadas, coberturas e instalações avaliadas por engenheiro, com laudo, grau de risco e ART/RRT.",
+    title: "Inspeção Predial e Autovistoria no Rio de Janeiro",
+    description: "Autovistoria e inspeção predial no Rio de Janeiro (NBR 16747): laudo com grau de risco, plano de ação e ART/RRT por engenheiro. Peça orçamento.",
   },
 };
 
@@ -138,9 +149,16 @@ export const vistoriasTecnicas: Servico = {
       a: "Qualquer uma das partes. O laudo é assinado por engenheiro e imparcial, e serve às duas na entrega e na devolução das chaves.",
     },
   ],
+  quando: [
+    { t: "Vai começar uma obra ou escavação ao lado", d: "A vistoria cautelar registra o estado do seu imóvel antes, e protege você se surgirem trincas depois." },
+    { t: "Está recebendo apartamento ou casa nova", d: "Conferimos o imóvel contra o memorial e o projeto e listamos as pendências para a construtora corrigir." },
+    { t: "Assumiu as áreas comuns do condomínio", d: "Na entrega pela construtora, verificamos sistemas, fachadas e documentos antes de aceitar." },
+    { t: "Vai alugar ou devolver um imóvel", d: "O laudo de entrada e de saída documenta o estado do imóvel e evita discussão sobre reparos." },
+  ],
+  relacionados: ["patologias-e-vicios-construtivos", "fiscalizacao-de-obras", "pericia-judicial"],
   seo: {
-    title: "Vistorias Técnicas no Rio de Janeiro",
-    description: "Vistoria técnica por engenheiro no Rio de Janeiro: cautelar de vizinhança, recebimento de imóvel novo, áreas comuns e vistoria locativa, com laudo e registro fotográfico.",
+    title: "Vistoria Cautelar e Técnica no Rio de Janeiro",
+    description: "Vistoria cautelar de vizinhança, recebimento de imóvel novo e vistoria locativa no Rio de Janeiro, com laudo e fotos por engenheiro. Peça orçamento.",
   },
 };
 
@@ -198,9 +216,16 @@ export const laudoEstrutural: Servico = {
       a: "Diante de trincas que crescem, ferragem aparente, deformação em laje ou viga, antes de uma reforma ou ampliação, ou ao comprar um imóvel com sinais de problema. O laudo dá base técnica para a decisão.",
     },
   ],
+  quando: [
+    { t: "Apareceram trincas ou fissuras que crescem", d: "É preciso saber se são só do acabamento ou se vêm da estrutura, e se ainda estão se movimentando." },
+    { t: "Vigas, lajes ou pilares com deformação ou ferrugem", d: "Armadura exposta e flechas visíveis pedem avaliação antes que o problema avance." },
+    { t: "Vai fazer reforma que mexe em paredes ou pilares", d: "O laudo diz o que pode ser removido ou alterado sem comprometer a estabilidade." },
+    { t: "Houve incêndio, impacto ou obra vizinha", d: "Depois de um evento assim, só uma análise técnica confirma se a estrutura segue segura." },
+  ],
+  relacionados: ["inspecao-predial", "patologias-e-vicios-construtivos", "pericia-judicial"],
   seo: {
-    title: "Laudo Estrutural no Rio de Janeiro",
-    description: "Laudo estrutural no Rio de Janeiro: análise de trincas, deformações e armaduras com ensaios não destrutivos, parecer sobre a estabilidade e ART/RRT.",
+    title: "Laudo Estrutural de Imóveis no Rio de Janeiro",
+    description: "Laudo estrutural no Rio de Janeiro: análise de trincas, deformações e armaduras, parecer de estabilidade e ART/RRT por engenheiro. Peça orçamento.",
   },
 };
 
@@ -258,9 +283,16 @@ export const laudoInfiltracao: Servico = {
       a: "Sim. Ele registra a origem e a extensão dos danos, com fotos, e dá base técnica para um acordo, para uma cobrança ou para o acionamento do seguro.",
     },
   ],
+  quando: [
+    { t: "Mancha, mofo ou bolha de tinta que volta", d: "Se o problema volta depois de pintar, a causa não foi resolvida. O laudo localiza de onde a água vem." },
+    { t: "Vazamento que ninguém consegue achar", d: "Termografia e traçador químico seguem o caminho da água sem quebrar parede à toa." },
+    { t: "Disputa entre vizinhos ou com o condomínio", d: "Definir de quem é a origem da infiltração exige prova técnica, e o laudo é essa prova." },
+    { t: "Laje, terraço ou subsolo sempre úmido", d: "Impermeabilização falha custa caro a cada ano. O laudo indica o reparo certo, não o mais barato de curto prazo." },
+  ],
+  relacionados: ["patologias-e-vicios-construtivos", "inspecao-predial", "vistoria-com-drone"],
   seo: {
-    title: "Laudo de Infiltração no Rio de Janeiro",
-    description: "Laudo de infiltração no Rio de Janeiro: origem da umidade, caminho da água e reparo indicado, com termografia, traçador químico e ART/RRT.",
+    title: "Laudo de Infiltração e Umidade no Rio de Janeiro",
+    description: "Laudo de infiltração no Rio de Janeiro: descubra a origem da umidade e o reparo certo, com termografia e traçador químico. ART/RRT. Peça orçamento.",
   },
 };
 
@@ -318,9 +350,16 @@ export const patologiasVicios: Servico = {
       a: "Depende do tipo de defeito e da legislação aplicável, por isso vale registrar o problema o quanto antes. Um advogado orienta sobre os prazos do seu caso.",
     },
   ],
+  quando: [
+    { t: "Imóvel novo já apresenta defeitos", d: "Trincas, infiltração e falhas de acabamento logo após a entrega podem ser vício de construção." },
+    { t: "A construtora nega ou demora a resolver", d: "Um laudo técnico dá base para exigir o reparo e, se preciso, sustentar uma ação." },
+    { t: "Obra de reforma saiu diferente do combinado", d: "Comparamos o executado com o contratado e com as normas e apontamos o que está fora." },
+    { t: "Quer entender a causa antes de gastar com reparo", d: "Tratar o sintoma sem achar a causa é gastar duas vezes. A patologia aponta a origem." },
+  ],
+  relacionados: ["laudo-estrutural", "laudo-de-infiltracao", "pericia-judicial"],
   seo: {
-    title: "Patologias e Vícios Construtivos no Rio de Janeiro",
-    description: "Laudo de patologias e vícios construtivos no Rio de Janeiro: causa de cada defeito de obra, prova técnica contra construtora ou empreiteiro e ART/RRT.",
+    title: "Laudo de Patologias e Vícios Construtivos no RJ",
+    description: "Laudo de patologias e vícios construtivos no Rio de Janeiro: causa de cada defeito e prova técnica para cobrar construtora, com ART/RRT. Peça orçamento.",
   },
 };
 
@@ -378,9 +417,16 @@ export const fiscalizacaoObras: Servico = {
       a: "Pode servir. O relatório comprova a evolução da obra, com fotos e conferência de medições, conforme a exigência de quem financia.",
     },
   ],
+  quando: [
+    { t: "Contratou empreiteiro ou construtora", d: "Ter alguém do seu lado, que confere o que foi pago contra o que foi feito, evita pagar por serviço não executado." },
+    { t: "Obra de condomínio ou de fachada", d: "Obras coletivas envolvem muito dinheiro e muita gente. O relatório técnico dá transparência ao síndico e aos condôminos." },
+    { t: "Quer medir o avanço antes de liberar parcelas", d: "A medição por engenheiro mostra o percentual real de execução e protege o fluxo de pagamentos." },
+    { t: "Está construindo ou reformando e não é da área", d: "A fiscalização traduz o que acontece no canteiro e aponta cedo o que está errado." },
+  ],
+  relacionados: ["vistorias-tecnicas", "patologias-e-vicios-construtivos", "inspecao-predial"],
   seo: {
     title: "Fiscalização de Obras no Rio de Janeiro",
-    description: "Fiscalização de obras no Rio de Janeiro: acompanhamento técnico independente de obras executadas por terceiros, com relatórios, medições e ART/RRT.",
+    description: "Fiscalização de obras no Rio de Janeiro: engenheiro independente acompanha a obra, confere medições e emite relatórios com ART/RRT. Peça orçamento.",
   },
 };
 
@@ -438,9 +484,16 @@ export const avaliacaoImoveis: Servico = {
       a: "Não. A avaliação define o valor de um bem. A perícia esclarece fatos técnicos em um processo. Às vezes uma perícia judicial pede também uma avaliação, e fazemos as duas, mas são serviços diferentes.",
     },
   ],
+  quando: [
+    { t: "Vai comprar, vender ou financiar um imóvel", d: "Um valor técnico dá segurança para negociar e para saber se o preço pedido faz sentido." },
+    { t: "Inventário, partilha ou divórcio", d: "Quando há divisão de bens, o laudo de avaliação dá um valor neutro e fundamentado para todos." },
+    { t: "Precisa de valor para garantia, seguro ou balanço", d: "Empresas e bancos pedem laudo assinado por profissional habilitado." },
+    { t: "Questão judicial ou desapropriação", d: "A avaliação serve de base em ações e em discussões de valor com o poder público." },
+  ],
+  relacionados: ["pericia-judicial", "inspecao-predial", "vistorias-tecnicas"],
   seo: {
-    title: "Avaliação de Imóveis no Rio de Janeiro (NBR 14653)",
-    description: "Avaliação de imóveis no Rio de Janeiro pela NBR 14653, com pesquisa de mercado, tratamento estatístico e laudo assinado por engenheiro com ART/RRT.",
+    title: "Avaliação de Imóveis NBR 14653 no Rio de Janeiro",
+    description: "Avaliação de imóveis no Rio de Janeiro pela NBR 14653: pesquisa de mercado, tratamento estatístico e laudo com ART/RRT. Peça orçamento.",
   },
 };
 
@@ -498,9 +551,16 @@ export const periciaJudicial: Servico = {
       a: "Sim. Um laudo ou um parecer técnico prévio ajuda a negociar, a fechar um acordo ou a decidir se vale a pena entrar na Justiça.",
     },
   ],
+  quando: [
+    { t: "Foi nomeado perito ou precisa de um", d: "Elaboramos o laudo pericial para o processo, respondendo aos quesitos do juízo e das partes." },
+    { t: "É parte no processo e precisa de assistente técnico", d: "Acompanhamos a perícia do lado da parte, apresentamos quesitos e analisamos o laudo do perito." },
+    { t: "Quer contestar ou entender um laudo da outra parte", d: "Analisamos o laudo adversário e apontamos falhas de método ou de conclusão." },
+    { t: "Disputa de obra, vício, infiltração ou valor", d: "Conflitos de engenharia se decidem por prova técnica, e é nela que a nossa equipe atua." },
+  ],
+  relacionados: ["patologias-e-vicios-construtivos", "avaliacao-de-imoveis", "laudo-estrutural"],
   seo: {
-    title: "Perícia Judicial de Engenharia no Rio de Janeiro (NBR 13752)",
-    description: "Perícia judicial de engenharia no Rio de Janeiro: perícia pela NBR 13752, assistência técnica, quesitos e análise de laudos, com laudo assinado por engenheiro e ART/RRT.",
+    title: "Perícia Judicial de Engenharia no Rio de Janeiro",
+    description: "Perícia judicial de engenharia no Rio de Janeiro (NBR 13752): laudo pericial, assistência técnica e quesitos por engenheiro com ART/RRT. Peça orçamento.",
   },
 };
 
@@ -558,9 +618,16 @@ export const vistoriaDrone: Servico = {
       a: "Sim. A câmera térmica mostra módulos com falha ou superaquecimento, o que ajuda na manutenção e no acompanhamento da usina.",
     },
   ],
+  quando: [
+    { t: "Fachada alta ou de difícil acesso", d: "O drone chega onde andaime e rapel custam caro, com registro em imagem de cada ponto." },
+    { t: "Suspeita de infiltração em laje ou telhado", d: "A câmera térmica mostra diferenças de temperatura que indicam umidade escondida." },
+    { t: "Quer checar placas solares", d: "A termografia revela células ou módulos com defeito que não aparecem a olho nu." },
+    { t: "Precisa de levantamento do terreno ou da cobertura", d: "Aerofotogrametria e topografia por drone entregam medidas e imagens com rapidez." },
+  ],
+  relacionados: ["inspecao-predial", "laudo-de-infiltracao", "laudo-estrutural"],
   seo: {
     title: "Vistoria com Drone Termal no Rio de Janeiro",
-    description: "Vistoria com drone termal no Rio de Janeiro: fachadas, placas solares, aerofotogrametria e topografia, com câmera térmica, zoom e laudo com ART/RRT.",
+    description: "Vistoria com drone termal no Rio de Janeiro: fachadas, telhados e placas solares com câmera térmica e laudo com ART/RRT. Peça orçamento.",
   },
 };
 

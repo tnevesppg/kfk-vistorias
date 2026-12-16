@@ -1,6 +1,8 @@
 import { isValidElement, type ReactElement, type ReactNode } from "react";
 import PageShell from "./PageShell";
 import Reveal from "./Reveal";
+import JsonLd from "./JsonLd";
+import { trilhaLd } from "@/lib/seo";
 
 export type Bloco = string | ReactElement | { lista: ReactNode[] } | { tabela: { cabecalho: string[]; linhas: ReactNode[][] } };
 export type Secao = { titulo: string; blocos: Bloco[] };
@@ -16,15 +18,18 @@ export default function LegalPage({
   resumo,
   atualizado,
   secoes,
+  path,
 }: {
   titulo: string;
   destaque: string;
   resumo: string;
   atualizado: string;
   secoes: Secao[];
+  path: string;
 }) {
   return (
     <PageShell footerCta={false}>
+      <JsonLd data={trilhaLd([{ nome: "Início", path: "/" }, { nome: `${titulo} ${destaque}`, path }])} />
       <section className={`${pad} pb-10 pt-28 lg:pb-[4vw] lg:pt-[9vw]`}>
         <p className="load-rise flex items-center gap-3 text-sm lg:gap-[0.8vw] lg:text-[length:max(0.9vw,16.2px)]">
           <a href="/" className="hover:text-brand">Início</a>

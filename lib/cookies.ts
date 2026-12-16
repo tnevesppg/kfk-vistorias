@@ -34,3 +34,7 @@ export function saveConsent(choice: Pick<Consent, "functional" | "stats">): Cons
 }
 
 export const openCookiePrefs = () => window.dispatchEvent(new Event(OPEN_EVENT));
+
+/** Tag Manager container (public id, not a secret). NEXT_PUBLIC_GTM_ID overrides it; an empty/invalid value turns Tag Manager off. */
+const gtm = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-MVK38X3L";
+export const GTM_ID = /^GTM-[A-Z0-9]+$/.test(gtm) ? gtm : "";

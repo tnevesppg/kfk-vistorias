@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import ContatoForm from "../components/ContatoForm";
 import FaixaLaudo from "../components/FaixaLaudo";
-import { pagina } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
+import { trilhaLd, abs, pagina } from "@/lib/seo";
 
 export const metadata: Metadata = pagina({
   title: "Contato",
@@ -43,6 +44,7 @@ const canais = [
 export default function ContatoPage() {
   return (
     <PageShell footerCta={false}>
+      <JsonLd data={[trilhaLd([{ nome: "Início", path: "/" }, { nome: "Contato", path: "/contato" }]), { "@context": "https://schema.org", "@type": "ContactPage", url: abs("/contato"), name: "Contato", inLanguage: "pt-BR" }]} />
       <section className={`${pad} pb-10 pt-28 lg:pb-[4vw] lg:pt-[9vw]`}>
         <p className="load-rise flex items-center gap-3 text-sm lg:gap-[0.8vw] lg:text-[length:max(0.9vw,16.2px)]">
           <a href="/" className="hover:text-brand">Início</a>

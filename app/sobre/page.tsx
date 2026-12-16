@@ -5,7 +5,8 @@ import HeroVideo from "../components/HeroVideo";
 import Reveal from "../components/Reveal";
 import PageOpening from "../components/PageOpening";
 import AccordionItem from "../components/AccordionItem";
-import { pagina } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
+import { trilhaLd, abs, pagina } from "@/lib/seo";
 
 export const metadata: Metadata = pagina({
   title: "Sobre a KFK: engenharia independente em laudos",
@@ -41,6 +42,7 @@ const cell = "border-t border-neutral-200 py-8 lg:border-l lg:border-t-0 lg:py-[
 export default function SobrePage() {
   return (
     <PageShell>
+      <JsonLd data={[trilhaLd([{ nome: "Início", path: "/" }, { nome: "Sobre", path: "/sobre" }]), { "@context": "https://schema.org", "@type": "AboutPage", url: abs("/sobre"), name: "Sobre", inLanguage: "pt-BR" }]} />
       <PageOpening
         mediaClassName="photo relative mt-8 h-[calc(100svh-24rem)] min-h-[15rem] lg:mt-[3vw] lg:h-[calc(100svh-26.3vw)] lg:min-h-[18rem]"
         title={

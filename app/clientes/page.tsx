@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import ClientCases from "../components/ClientCases";
 import { clientes } from "@/lib/clientes";
-import { pagina } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
+import { trilhaLd, pagina } from "@/lib/seo";
 
 export const metadata: Metadata = pagina({
   title: "Clientes e cases de engenharia diagnóstica",
@@ -15,6 +16,7 @@ const pad = "px-6 lg:px-[4.2vw]";
 export default function ClientesPage() {
   return (
     <PageShell>
+      <JsonLd data={[trilhaLd([{ nome: "Início", path: "/" }, { nome: "Clientes", path: "/clientes" }])]} />
       <section className={`${pad} pb-10 pt-28 lg:pb-[4vw] lg:pt-[9vw]`}>
         <p className="load-rise flex items-center gap-3 text-sm lg:gap-[0.8vw] lg:text-[length:max(0.9vw,16.2px)]">
           <a href="/" className="hover:text-brand">Início</a>

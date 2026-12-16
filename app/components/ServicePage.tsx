@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Servico } from "@/lib/servicos";
+import { servicoPorSlug, type Servico } from "@/lib/servicos";
 import PageShell from "./PageShell";
 import Reveal from "./Reveal";
 import AccordionItem from "./AccordionItem";
@@ -83,6 +83,7 @@ export default function ServicePage({ s }: { s: Servico }) {
           <p className="text-[1.6rem] leading-[1.2] tracking-[-0.02em] lg:text-[length:max(2vw,34px)]">{s.resumo}</p>
         </Reveal>
         <div className="mt-12 lg:mt-[5vw]">
+          <h2 className="sr-only">Por que contratar {s.nome}</h2>
           <LineX />
           <div className="grid lg:grid-cols-3">
             {s.pilares.map((p, i) => (
@@ -98,6 +99,33 @@ export default function ServicePage({ s }: { s: Servico }) {
             ))}
           </div>
           <LineX />
+        </div>
+      </section>
+
+      {/* quando contratar: the situations people search for */}
+      <section className={`relative ${pad} pb-12 lg:pb-[6vw]`}>
+        <div className="grid gap-10 lg:grid-cols-3 lg:gap-0">
+          <div className="lg:sticky lg:top-[8vw] lg:self-start lg:pr-[3vw]">
+            <Reveal variant="left">
+              <p className={label}>Quando contratar</p>
+              <h2 className={`${h2} mt-4 lg:mt-[1.2vw]`}>Em que situações este serviço é o certo</h2>
+            </Reveal>
+          </div>
+          <ul className="lg:col-span-2 lg:border-l lg:border-neutral-300 lg:pl-[3vw]">
+            <LineX />
+            {s.quando.map((q, i) => (
+              <Reveal key={q.t} variant={(["right", "left", "zoom", "right"] as const)[i % 4]} delay={i * 30}>
+                <li className="py-6 lg:py-[2vw]">
+                  <h3 className="flex items-baseline gap-4 text-xl leading-snug tracking-[-0.01em] lg:gap-[1.6vw] lg:text-[length:max(1.5vw,26px)]">
+                    <span className="text-sm text-neutral-400 lg:text-[length:max(0.9vw,16.2px)]">0{i + 1}</span>
+                    {q.t}
+                  </h3>
+                  <p className={`${body} mt-3 max-w-2xl lg:mt-[0.8vw] lg:ml-[3.4vw] lg:max-w-[40vw]`}>{q.d}</p>
+                </li>
+                <LineX />
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -203,6 +231,30 @@ export default function ServicePage({ s }: { s: Servico }) {
           </div>
         </div>
       </section>
+
+      {/* related services: internal links with the service name as anchor text */}
+      <nav aria-label="Outros serviços" className={`relative ${pad} pb-12 lg:pb-[7vw]`}>
+        <Reveal variant="left">
+          <p className={label}>Veja também</p>
+          <h2 className={`${h2} mt-4 lg:mt-[1.2vw]`}>Serviços relacionados</h2>
+        </Reveal>
+        <ul className="mt-8 grid gap-0 border-t border-neutral-300 lg:mt-[3vw] lg:grid-cols-3">
+          {s.relacionados
+            .map((slug) => servicoPorSlug(slug))
+            .filter((r): r is Servico => !!r)
+            .map((r) => (
+              <li key={r.slug} className="border-b border-neutral-300 lg:border-b-0 lg:border-r lg:last:border-r-0">
+                <a href={`/servicos/${r.slug}`} className="group flex h-full flex-col justify-between gap-6 py-6 transition-colors duration-300 hover:text-brand lg:gap-[2vw] lg:px-[2vw] lg:py-[2.2vw] lg:first:pl-0">
+                  <span className="text-xl leading-snug tracking-[-0.01em] lg:text-[length:max(1.5vw,26px)]">{r.nome}</span>
+                  <span className="flex items-center justify-between text-sm text-neutral-500 lg:text-[length:max(0.85vw,15.3px)]">
+                    {r.slogan}
+                    <span aria-hidden className="ml-4 text-xl text-sun transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </nav>
 
       {/* closing CTA (replaces the footer's black band on this page) */}
       <section className="relative z-10 bg-ink bg-cover bg-center text-white" style={{ backgroundImage: "url(/photos/vector-footer.png)" }}>

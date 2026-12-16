@@ -3,7 +3,8 @@ import Image from "next/image";
 import PageShell from "../components/PageShell";
 import Reveal from "../components/Reveal";
 import { equipamentos } from "@/lib/equipamentos";
-import { pagina } from "@/lib/seo";
+import JsonLd from "../components/JsonLd";
+import { trilhaLd, pagina } from "@/lib/seo";
 
 export const metadata: Metadata = pagina({
   title: "Equipamentos de inspeção: drone, termografia e mais",
@@ -18,6 +19,7 @@ const body = "text-[15px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.
 export default function EquipamentosPage() {
   return (
     <PageShell>
+      <JsonLd data={[trilhaLd([{ nome: "Início", path: "/" }, { nome: "Equipamentos", path: "/equipamentos" }])]} />
       <section className={`${pad} pb-10 pt-28 lg:pb-[4vw] lg:pt-[9vw]`}>
         <p className="load-rise flex items-center gap-3 text-sm lg:gap-[0.8vw] lg:text-[length:max(0.9vw,16.2px)]">
           <a href="/" className="hover:text-brand">Início</a>

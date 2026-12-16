@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { OPEN_EVENT, readConsent, saveConsent } from "@/lib/cookies";
+import { GTM_ID, OPEN_EVENT, readConsent, saveConsent } from "@/lib/cookies";
 
 const CATEGORIAS = [
   {
@@ -18,8 +18,9 @@ const CATEGORIAS = [
   {
     chave: "stats",
     titulo: "Estatísticas",
-    texto:
-      "Medem como o site é usado para melhorá-lo. Hoje não usamos nenhuma ferramenta desse tipo; se passarmos a usar, só será ativada com a sua autorização.",
+    texto: GTM_ID
+      ? "Medem como o site é usado para melhorá-lo, por meio do Google Tag Manager e das ferramentas de medição ativadas nele. Só funcionam se você permitir."
+      : "Medem como o site é usado para melhorá-lo. Hoje não usamos nenhuma ferramenta desse tipo; se passarmos a usar, só será ativada com a sua autorização.",
   },
 ] as const;
 

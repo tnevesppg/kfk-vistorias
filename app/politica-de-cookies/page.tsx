@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { type Secao } from "../components/LegalPage";
 import PreferenciasCookies from "../components/PreferenciasCookies";
 import { pagina } from "@/lib/seo";
+import { GTM_ID } from "@/lib/cookies";
 
 export const metadata: Metadata = pagina({
   title: "Política de Cookies",
@@ -30,17 +31,21 @@ const secoes: Secao[] = [
             ["Necessário", <span key="a" className={mono}>kfk-cookies</span>, "Guarda a sua escolha sobre cookies, para não perguntar de novo a cada visita.", "12 meses"],
             ["Necessário", <span key="b" className={mono}>kfk-intro</span>, "Lembra, durante a visita, que a animação de abertura já foi vista.", "Até fechar a aba"],
             ["Funcional", <span key="c" className={mono}>kfk-drone</span>, "Conta as visitas à página inicial para o drone aparecer só de vez em quando. É só um número, não identifica você.", "Até você limpar os dados do navegador"],
-            ["Estatísticas", "Nenhum hoje", "Hoje não usamos ferramenta de análise. Se isso mudar, ela só será ativada com a sua autorização.", "—"],
+            GTM_ID
+              ? ["Estatísticas", "Google Tag Manager e ferramentas ativadas nele (como o Google Analytics)", "Medem visitas e uso do site para melhorá-lo. Só são carregados se você permitir “Estatísticas”. Os cookies e a duração dependem da ferramenta e são definidos pelo Google.", "Variam conforme a ferramenta"]
+              : ["Estatísticas", "Nenhum hoje", "Hoje não usamos ferramenta de análise. Se isso mudar, ela só será ativada com a sua autorização.", "—"],
           ],
         },
       },
-      "Não usamos cookies de publicidade nem de rastreamento entre sites.",
+      GTM_ID ? "Não usamos cookies de publicidade nem de rastreamento entre sites sem a sua autorização." : "Não usamos cookies de publicidade nem de rastreamento entre sites.",
     ],
   },
   {
     titulo: "Cookies de terceiros",
     blocos: [
-      "Este site não carrega cookies de terceiros por conta própria. Ao tocar em links que levam a outros serviços, como o WhatsApp ou o Google Maps, você sai do nosso site e passam a valer as regras de cookies e privacidade desses serviços.",
+      GTM_ID
+        ? "Os únicos cookies de terceiros vêm do Google (Tag Manager e ferramentas de medição), e só se carregam depois que você permite “Estatísticas”. Se você recusar, nada do Google é carregado para medição. Ao tocar em links que levam a outros serviços, como o WhatsApp ou o Google Maps, você sai do nosso site e passam a valer as regras de cookies e privacidade desses serviços."
+        : "Este site não carrega cookies de terceiros por conta própria. Ao tocar em links que levam a outros serviços, como o WhatsApp ou o Google Maps, você sai do nosso site e passam a valer as regras de cookies e privacidade desses serviços.",
     ],
   },
   {
@@ -80,6 +85,7 @@ export default function PoliticaCookiesPage() {
       resumo="Só usamos o necessário para o site funcionar. O resto depende do seu sim, e você muda quando quiser."
       atualizado="16 de dezembro de 2026"
       secoes={secoes}
+      path="/politica-de-cookies"
     />
   );
 }
