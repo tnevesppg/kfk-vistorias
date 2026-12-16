@@ -139,7 +139,7 @@ export default function ServicePage({ s }: { s: Servico }) {
               <p className={`${body} mt-5 max-w-sm lg:mt-[1.6vw] lg:max-w-[22vw]`}>
                 Tudo o que um engenheiro olha para entender a condição real do prédio, do papel ao telhado.
               </p>
-              <a href="/orcamento" className="btn-sun mt-8 lg:mt-[2.4vw]">Pedir proposta</a>
+              <a href={`/orcamento?servico=${s.slug}`} className="btn-sun mt-8 lg:mt-[2.4vw]">Pedir proposta</a>
             </Reveal>
           </div>
           <ol className="lg:col-span-2 lg:border-l lg:border-neutral-300 lg:pl-[3vw]">
@@ -243,8 +243,8 @@ export default function ServicePage({ s }: { s: Servico }) {
             .map((slug) => servicoPorSlug(slug))
             .filter((r): r is Servico => !!r)
             .map((r) => (
-              <li key={r.slug} className="border-b border-neutral-300 lg:border-b-0 lg:border-r lg:last:border-r-0">
-                <a href={`/servicos/${r.slug}`} className="group flex h-full flex-col justify-between gap-6 py-6 transition-colors duration-300 hover:text-brand lg:gap-[2vw] lg:px-[2vw] lg:py-[2.2vw] lg:first:pl-0">
+              <li key={r.slug} className="border-b border-neutral-300 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:[&>a]:pl-0">
+                <a href={`/servicos/${r.slug}`} className="group flex h-full flex-col justify-between gap-6 py-6 transition-colors duration-300 hover:text-brand lg:gap-[2vw] lg:px-[2vw] lg:py-[2.2vw]">
                   <span className="text-xl leading-snug tracking-[-0.01em] lg:text-[length:max(1.5vw,26px)]">{r.nome}</span>
                   <span className="flex items-center justify-between text-sm text-neutral-500 lg:text-[length:max(0.85vw,15.3px)]">
                     {r.slogan}
@@ -284,7 +284,7 @@ export default function ServicePage({ s }: { s: Servico }) {
           <span aria-hidden className="draw-x block h-px w-full bg-white/25" />
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:mt-[3.4vw] lg:gap-[1.6vw]">
             <Reveal variant="zoom">
-              <a href="/orcamento" className="btn-sun justify-center lg:gap-[1vw] lg:px-[3vw] lg:py-[1.4vw] lg:text-[length:max(1vw,16px)]">
+              <a href={`/orcamento?servico=${s.slug}`} className="btn-sun justify-center lg:gap-[1vw] lg:px-[3vw] lg:py-[1.4vw] lg:text-[length:max(1vw,16px)]">
                 Solicitar orçamento
               </a>
             </Reveal>

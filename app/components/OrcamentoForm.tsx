@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Reveal from "./Reveal";
 import { services } from "@/lib/data";
 import { Alerta, Armadilha, Erro, useEnvio } from "./useEnvio";
@@ -62,6 +62,15 @@ function Chips({
 export default function OrcamentoForm() {
   const { enviando, erros, alerta, alertaRef, campo, valores, fecharAlerta, formProps } = useEnvio("orcamento");
   const erro = (n: string) => <Erro tipo="orcamento" nome={n} erros={erros} />;
+  const servicoRef = useRef<HTMLSelectElement>(null);
+  // arriving from a service page (?servico=<slug>) comes with that service already chosen
+  useEffect(() => {
+    const el = servicoRef.current;
+    if (!el || valores.servico) return;
+    const slug = new URLSearchParams(window.location.search).get("servico");
+    const alvo = services.find((x) => x.href === `/servicos/${slug}`);
+    if (alvo) el.value = alvo.title;
+  }, [valores.servico]);
   const rotulo = (n: string) => `${label} ${erros[n] ? "text-[#dc3545]" : ""}`;
   return (
     <div className="lg:pl-[3vw]">
@@ -145,6 +154,7 @@ export default function OrcamentoForm() {
               <span className="relative block">
                 <select
                   id="servico"
+                  ref={servicoRef}
                   name="servico"
                   required
                   defaultValue={valores.servico ?? ""}
