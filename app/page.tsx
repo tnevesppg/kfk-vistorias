@@ -17,6 +17,7 @@ import BackToTop from "./components/BackToTop";
 import Preloader from "./components/Preloader";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
+import DroneFlight from "./components/DroneFlight";
 
 export const metadata: Metadata = pagina({
   title: "Inspeção Predial, Vistorias e Perícias no Rio de Janeiro | KFK Vistorias",
@@ -54,6 +55,7 @@ export default function Home() {
         <div data-opening-band-line className="opening-line absolute left-0 top-0 h-[100svh] w-full will-change-transform" />
       </div>
       <OpeningScene />
+      <DroneFlight />
       <main className="relative z-10">
         <JsonLd data={faqLd(faqs)} />
         <Hero />

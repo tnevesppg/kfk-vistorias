@@ -24,7 +24,7 @@ export default function Hero() {
 
         <Parallax mode="scrollX" speed={0.28} className="absolute z-10 whitespace-nowrap" style={{ left: u(490), top: u(262) }}>
           {/* the mobile version below is the page's single <h1>; this desktop twin keeps the heading role for screen readers */}
-          <div role="heading" aria-level={1} className="font-extrabold" aria-label="Laudos precisos, decisões seguras.">
+          <div role="heading" aria-level={1} data-hero-title className="font-extrabold" aria-label="Laudos precisos, decisões seguras.">
             <HeroTitle />
           </div>
         </Parallax>
@@ -57,7 +57,7 @@ export default function Hero() {
       {/* mobile / tablet */}
       <div className="mx-auto px-6 pb-14 pt-28 md:max-w-2xl lg:hidden">
         <span className="load-rise block h-[3px] w-12 bg-brand" style={{ ["--d" as string]: "300ms" }} />
-        <h1 className="mt-5 text-[clamp(2.5rem,10.4vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.045em]" aria-label="Laudos precisos, decisões seguras.">
+        <h1 data-hero-title className="mt-5 text-[clamp(2.5rem,10.4vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.045em]" aria-label="Laudos precisos, decisões seguras.">
           {[
             [{ t: "Laudos ", accent: false }, { t: "precisos,", accent: true }],
             [{ t: "decisões seguras.", accent: false }],

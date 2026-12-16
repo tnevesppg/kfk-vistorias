@@ -14,7 +14,7 @@ function Logo({ onClick }: { onClick?: () => void }) {
         width={1400}
         height={201}
         priority
-        className="h-6 w-auto lg:h-[clamp(1.5rem,1.35vw,2rem)]"
+        className="h-[calc(1.5rem+1.44px)] w-auto lg:h-[calc(clamp(1.5rem,1.35vw,2rem)+1.44px)]"
       />
     </Link>
   );
