@@ -1,13 +1,6 @@
 import Image from "next/image";
-import { images, services } from "@/lib/data";
+import { services } from "@/lib/data";
 import Reveal from "./Reveal";
-
-// each title breaks in two: the first line in the regular face, the second in the italic serif
-const rows = [
-  { s: services[0], line1: "Inspeção", line2: "Predial", src: images.serviceA, alt: "Engenheiro inspecionando a fachada de um edifício" },
-  { s: services[1], line1: "Vistorias", line2: "Técnicas", src: images.serviceB, alt: "Engenheiro e cliente vistoriando um apartamento" },
-  { s: services[2], line1: "Avaliação e", line2: "Perícia", src: images.serviceMain, alt: "Perito medindo umidade em parede" },
-];
 
 function ArrowBox() {
   return (
@@ -20,7 +13,7 @@ function ArrowBox() {
 export default function ServiceList() {
   return (
     <ul className="border-t border-neutral-200">
-      {rows.map(({ s, line1, line2, src, alt }) => (
+      {services.map((s) => (
         <li key={s.n} className="border-b border-neutral-200">
           <Reveal>
             <a
@@ -31,12 +24,12 @@ export default function ServiceList() {
             >
               <span className="self-start text-lg lg:self-center lg:text-[length:max(1.15vw,20.7px)]">{s.n}.</span>
               <div className="relative col-span-3 row-start-2 aspect-[2/1] overflow-hidden lg:col-span-1 lg:row-start-auto lg:aspect-[300/156]">
-                <Image src={src} alt={alt} fill sizes="(min-width:1024px) 20vw, 90vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
+                <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 20vw, 90vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
               </div>
               <h2 className="col-start-2 row-start-1 text-[2.1rem] leading-[1.04] tracking-[-0.03em] lg:col-start-auto lg:row-start-auto lg:text-[3vw]">
-                {line1}
+                {s.line1}
                 <br />
-                <span className="accent">{line2}</span>
+                <span className="accent">{s.line2}</span>
               </h2>
               <p className="col-span-2 text-[15px] leading-[1.7] text-neutral-600 transition-colors duration-300 ease-in-out group-hover:text-white/75 lg:col-span-1 lg:text-[length:max(0.95vw,17.1px)]">
                 {s.text}

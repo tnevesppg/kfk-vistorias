@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import BackToTop from "./BackToTop";
+import WhatsAppButton from "./WhatsAppButton";
 import SmoothScroll from "./SmoothScroll";
 import CustomCursor from "./CustomCursor";
 import PageIntro from "./PageIntro";
@@ -16,7 +16,7 @@ export default function PageShell({ children, footerCta = true }: { children: Re
       <Header />
       <main className="pi-page relative z-10">{children}</main>
       <Footer cta={footerCta} />
-      <BackToTop />
+      <WhatsAppButton />
     </div>
   );
 }

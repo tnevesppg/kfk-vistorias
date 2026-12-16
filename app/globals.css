@@ -160,6 +160,19 @@ header nav.menu-dim a {
   background: #0164bb;
   color: #fff;
 }
+/* large call-to-action under a section */
+.btn-sun-lg {
+  justify-content: center;
+  padding: 1.3rem 3rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+@media (min-width: 1024px) {
+  .btn-sun-lg {
+    padding: 1.6vw 6vw;
+    font-size: max(1vw, 16px);
+  }
+}
 
 /* short accent rule under headings */
 .rule {

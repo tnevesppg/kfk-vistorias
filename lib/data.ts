@@ -14,10 +14,17 @@ export const images = {
   video: "/photos/laudo-protege.jpg",
 };
 
+/** Home highlights, the /servicos list and the menu. `line1`/`line2` split the title in two for the list; `img` is its photo. */
 export const services = [
-  { n: "01", title: "Inspeção Predial", href: "/servicos/inspecao-predial", text: "Diagnóstico de estrutura, fachadas e instalações, com laudo conforme a NBR 16747." },
-  { n: "02", title: "Vistorias Técnicas", href: "/servicos/vistorias-tecnicas", text: "Cautelar de vizinhança, imóvel novo, áreas comuns e locativa. Registramos o estado do imóvel antes que vire disputa." },
-  { n: "03", title: "Avaliação e Perícia", href: "/servicos/avaliacao-e-pericia", text: "Avaliação de imóveis pela NBR 14653, perícia de engenharia e assistência técnica judicial." },
+  { n: "01", title: "Autovistoria e Inspeção Predial", line1: "Autovistoria e", line2: "Inspeção Predial", href: "/servicos/inspecao-predial", text: "Diagnóstico de estrutura, fachadas e instalações, com laudo de inspeção e de autovistoria conforme a NBR 16747.", img: "/photos/servico-inspecao.jpg", alt: "Engenheiro inspecionando a fachada de um edifício" },
+  { n: "02", title: "Laudo Estrutural", line1: "Laudo", line2: "Estrutural", href: "/servicos/laudo-estrutural", text: "Trincas, deformações e armaduras investigadas com ensaios não destrutivos, com parecer sobre a estabilidade.", img: "/photos/cases/pjerj-pericia-estrutural.jpg", alt: "Trincas em uma superfície de concreto" },
+  { n: "03", title: "Laudo de Infiltração", line1: "Laudo de", line2: "Infiltração", href: "/servicos/laudo-de-infiltracao", text: "A origem da umidade e o caminho da água, com termografia e traçador, e o reparo para o problema não voltar.", img: "/photos/cases/pjerj-pericia-infiltracao.jpg", alt: "Forro danificado por infiltração de água" },
+  { n: "04", title: "Patologias e Vícios Construtivos", line1: "Patologias e", line2: "Vícios Construtivos", href: "/servicos/patologias-e-vicios-construtivos", text: "A causa de cada defeito de obra, com laudo para cobrar a correção da construtora ou do empreiteiro.", img: "/photos/problema-trincas.jpg", alt: "Trinca em uma parede medida com um medidor de fissura" },
+  { n: "05", title: "Vistorias Técnicas", line1: "Vistorias", line2: "Técnicas", href: "/servicos/vistorias-tecnicas", text: "Cautelar de vizinhança, imóvel novo, áreas comuns e locativa. Registramos o estado do imóvel antes que vire disputa.", img: "/photos/servico-vistoria.jpg", alt: "Engenheiro e cliente vistoriando um apartamento" },
+  { n: "06", title: "Fiscalização de Obras", line1: "Fiscalização", line2: "de Obras", href: "/servicos/fiscalizacao-de-obras", text: "Acompanhamento técnico independente de obras de terceiros: execução, materiais, prazo e medições.", img: "/photos/cases/caixa-construcao.jpg", alt: "Canteiro de uma obra em andamento" },
+  { n: "07", title: "Avaliação de Imóveis", line1: "Avaliação", line2: "de Imóveis", href: "/servicos/avaliacao-de-imoveis", text: "Avaliação de imóveis pela NBR 14653, com pesquisa de mercado e tratamento estatístico.", img: "/photos/cases/pjerj-avaliacao-judicial.jpg", alt: "Edifício residencial ao entardecer" },
+  { n: "08", title: "Perícia Judicial", line1: "Perícia", line2: "Judicial", href: "/servicos/pericia-judicial", text: "Perícia de engenharia pela NBR 13752, assistência técnica, quesitos e análise de laudos em processos.", img: "/photos/servico-pericia.jpg", alt: "Perito medindo umidade em parede" },
+  { n: "09", title: "Vistoria com Drone Termal", line1: "Vistoria com", line2: "Drone Termal", href: "/servicos/vistoria-com-drone", text: "Fachadas, placas solares, aerofotogrametria e topografia, com drone, câmera térmica e zoom.", img: "/photos/drone-vistoria-capa.jpg", alt: "Drone DJI Matrice 4T sobrevoando a cobertura de um prédio" },
 ];
 
 export type NavLink = { label: string; href: string; children?: { label: string; href: string }[] };

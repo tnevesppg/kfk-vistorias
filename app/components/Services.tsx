@@ -1,25 +1,48 @@
 import Image from "next/image";
-import { images, services } from "@/lib/data";
+import { images } from "@/lib/data";
 import Parallax from "./Parallax";
 import Reveal from "./Reveal";
 
-function More({ s, className = "" }: { s: (typeof services)[number]; className?: string }) {
+// the home shows three competences (one per photo), not the services: the full list lives on /servicos
+const feat = [
+  {
+    n: "01",
+    title: "Diagnóstico da causa",
+    text: "Estrutura, fachadas e instalações inspecionadas com instrumento. Mostramos de onde o problema vem, não só onde ele aparece.",
+    alt: "Engenheiro inspecionando trinca em parede",
+  },
+  {
+    n: "02",
+    title: "Registro como prova",
+    text: "Fotos, medições e laudo assinado por engenheiro. O estado do imóvel documentado antes que vire disputa.",
+    alt: "Vistoria técnica com registro fotográfico",
+  },
+  {
+    n: "03",
+    title: "Parecer técnico",
+    text: "Avaliação pela NBR 14653 e perícia de engenharia, com fundamento técnico para decidir e para provar.",
+    alt: "Perito medindo umidade em parede",
+  },
+];
+const href = "/servicos";
+
+function More({ s, className = "" }: { s: (typeof feat)[number]; className?: string }) {
   return (
     <a
-      href={s.href}
-      aria-label={`Saiba mais sobre ${s.title}`}
+      href={href}
+      aria-label={`Veja nossos serviços: ${s.title}`}
       className={`group inline-flex items-center gap-2 border-b border-sun pb-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink lg:text-[length:max(0.65vw,11.7px)] ${className}`}
     >
-      Saiba mais <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+      Veja nossos serviços <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
     </a>
   );
 }
 
-function Item({ s, w, right = false }: { s: (typeof services)[number]; w: string; right?: boolean }) {
+function Item({ s, w, right = false }: { s: (typeof feat)[number]; w: string; right?: boolean }) {
   return (
     <Reveal className={`lg:w-max ${right ? "lg:text-right" : ""}`} style={{ ["--w" as string]: w }}>
       <h3 className="text-xl font-bold text-[#0c0c0c] lg:whitespace-nowrap lg:text-[length:max(1.55vw,27.9px)] lg:leading-[1.4]">
-        <a href={s.href} className="hover:text-brand">{s.n}. {s.title}</a>
+        <span>{s.n}. {s.title}</span>
       </h3>
       <p className={`mt-4 max-w-sm text-[15px] leading-[1.7] text-[#0c0c0c] lg:mt-[1vw] lg:w-[var(--w)] lg:max-w-none lg:text-[length:max(0.88vw,15.8px)] lg:leading-[1.5] ${right ? "lg:ml-auto" : ""}`}>{s.text}</p>
       <More s={s} className="mt-4 lg:mt-[1.1vw]" />
@@ -42,14 +65,14 @@ export default function Services() {
       />
       <div className="relative mx-auto md:max-w-2xl lg:hidden">
         <Reveal>
-          <h2 className="heading text-[2.6rem] leading-[1.02]">Nossos Serviços<span className="text-sun">.</span></h2>
+          <h2 className="heading text-[2.6rem] leading-[1.02]">Do diagnóstico ao laudo<span className="text-sun">.</span></h2>
           <span className="rule mt-5 w-14" />
         </Reveal>
         <div className="mt-12 space-y-14">
           {[
-            { s: services[0], src: images.serviceA, alt: "Engenheiro inspecionando a fachada de um edifício", ratio: "aspect-[4/3]", sp: 0.05 },
-            { s: services[1], src: images.serviceB, alt: "Engenheiro e cliente vistoriando um apartamento", ratio: "aspect-[16/10]", sp: -0.05 },
-            { s: services[2], src: images.serviceMain, alt: "Perito medindo umidade em parede", ratio: "aspect-[4/5]", sp: 0.05 },
+            { s: feat[0], src: images.serviceA, alt: feat[0].alt, ratio: "aspect-[4/3]", sp: 0.05 },
+            { s: feat[1], src: images.serviceB, alt: feat[1].alt, ratio: "aspect-[16/10]", sp: -0.05 },
+            { s: feat[2], src: images.serviceMain, alt: feat[2].alt, ratio: "aspect-[4/5]", sp: 0.05 },
           ].map(({ s, src, alt, ratio, sp }) => (
             <article key={s.n}>
               <Reveal variant="wipe" className={`photo relative overflow-hidden ${ratio}`}>
@@ -59,7 +82,7 @@ export default function Services() {
                 <span className="absolute left-0 top-0 grid h-12 w-14 place-items-center bg-sun text-lg font-extrabold text-ink">{s.n}</span>
               </Reveal>
               <Reveal delay={80}>
-                <h3 className="mt-6 text-[1.4rem] font-bold leading-tight text-[#0c0c0c]"><a href={s.href}>{s.title}</a></h3>
+                <h3 className="mt-6 text-[1.4rem] font-bold leading-tight text-[#0c0c0c]">{s.title}</h3>
                 <p className="mt-3 text-[15px] leading-[1.7] text-neutral-700">{s.text}</p>
                 <More s={s} className="mt-4" />
               </Reveal>
@@ -75,13 +98,13 @@ export default function Services() {
             <Reveal variant="wipe" className="photo relative aspect-[4/3] lg:aspect-[338/300] lg:w-[17.6vw]">
               <Image src={images.serviceA} alt="" fill sizes="20vw" className="object-cover" />
             </Reveal>
-            <Item s={services[0]} w="14.4vw" right />
+            <Item s={feat[0]} w="14.4vw" right />
           </Parallax>
           <Parallax speed={0.09} className="space-y-6 lg:flex lg:flex-col lg:items-end lg:space-y-0 lg:gap-[1vw]">
             <Reveal variant="wipe" className="photo relative aspect-[4/3] lg:aspect-[573/333] lg:w-full">
               <Image src={images.serviceB} alt="" fill sizes="30vw" className="object-cover" />
             </Reveal>
-            <Item s={services[1]} w="21.6vw" right />
+            <Item s={feat[1]} w="21.6vw" right />
           </Parallax>
         </div>
 
@@ -95,13 +118,20 @@ export default function Services() {
         {/* right column: vertical heading on top, third item at the bottom */}
         <div className="relative lg:min-h-[52vw]">
           <Reveal className="lg:absolute lg:left-[26%] lg:top-[3vw]">
-            <h2 className="heading text-4xl lg:text-[2.6vw] lg:[writing-mode:vertical-rl]">Nossos Serviços.</h2>
+            <h2 className="heading text-4xl lg:text-[2.6vw] lg:[writing-mode:vertical-rl]">Do diagnóstico ao laudo.</h2>
           </Reveal>
           <div className="mt-8 lg:absolute lg:bottom-[9vw] lg:left-0 lg:mt-0">
-            <Item s={services[2]} w="17vw" />
+            <Item s={feat[2]} w="17vw" />
           </div>
         </div>
       </div>
+
+      {/* one big way into the full list */}
+      <Reveal className="relative mt-12 flex justify-center lg:mt-[4vw]">
+        <a href={href} className="btn-sun btn-sun-lg w-full sm:w-auto">
+          Veja nossos serviços
+        </a>
+      </Reveal>
     </section>
   );
 }

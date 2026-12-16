@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
 import { allCases } from "@/lib/clientes";
+import { servicos } from "@/lib/servicos";
 import { abs } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paginas: [string, number][] = [
     ["/", 1],
     ["/servicos", 0.9],
-    ["/servicos/inspecao-predial", 0.9],
-    ["/servicos/vistorias-tecnicas", 0.9],
-    ["/servicos/avaliacao-e-pericia", 0.9],
+    ...servicos.map((s): [string, number] => [`/servicos/${s.slug}`, 0.9]),
     ["/clientes", 0.8],
     ["/orcamento", 0.8],
     ["/sobre", 0.6],
