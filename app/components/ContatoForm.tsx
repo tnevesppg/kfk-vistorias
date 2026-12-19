@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Alerta, Armadilha, Erro, useEnvio } from "./useEnvio";
 
-const label = "block text-[11px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]";
+const label = "block text-[13px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]";
 const input =
   "mt-3 block w-full rounded-none border-0 bg-transparent p-0 text-base text-ink outline-none placeholder:text-neutral-400 lg:mt-[0.8vw] lg:text-[length:max(1.1vw,19.8px)]";
 
@@ -122,7 +122,7 @@ export default function ContatoForm() {
             erros.aceite ? "bg-[#fdf2f3] shadow-[inset_0_0_0_1px_#dc3545]" : "paper"
           }`}
         >
-          <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-neutral-600 lg:gap-[0.9vw] lg:text-[length:max(0.85vw,15.3px)] lg:leading-[1.6]">
+          <label className="flex cursor-pointer items-start gap-3 text-base leading-6 text-neutral-600 lg:gap-[0.9vw] lg:text-[length:max(0.85vw,15.3px)] lg:leading-[1.6]">
             <input type="checkbox" name="aceite" required defaultChecked={!!valores.aceite} className="peer sr-only" {...campo("aceite")} />
             <span
               aria-hidden

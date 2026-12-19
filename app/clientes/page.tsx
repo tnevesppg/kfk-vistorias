@@ -23,7 +23,7 @@ export default function ClientesPage() {
           <span aria-hidden className="text-neutral-400">→</span>
           <span className="text-neutral-400">Clientes</span>
         </p>
-        <h1 className="load-rise mt-6 text-[2.6rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]" style={{ ["--d" as string]: "120ms" }}>
+        <h1 className="load-rise mt-6 text-[2.8rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]" style={{ ["--d" as string]: "120ms" }}>
           Quem confia
           <br />
           no <span className="accent">nosso laudo</span>

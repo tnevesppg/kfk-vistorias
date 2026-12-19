@@ -18,7 +18,7 @@ const cols = [
 
 const col = "flex flex-col gap-10 border-t border-neutral-200 px-6 py-10 first:border-t-0 lg:min-h-[20vw] lg:border-l lg:border-t-0 lg:px-[2.6vw] lg:py-[3.2vw] lg:first:border-l-0";
 const heading = "text-sm font-bold lg:text-[length:max(0.95vw,17.1px)]";
-const body = "text-xs leading-6 text-neutral-500 lg:text-[length:max(0.8vw,14.4px)] lg:leading-[1.8]";
+const body = "text-sm leading-6 text-neutral-500 lg:text-[length:max(0.8vw,14.4px)] lg:leading-[1.8]";
 const Rule = () => <span className="ml-2 inline-block h-[3px] w-8 bg-sun align-middle" />;
 
 /** `cta={false}` drops the black quote band, for pages that bring their own closing call to action. */
@@ -32,10 +32,10 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
         >
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-[4vw]">
             <div className="lg:max-w-[40vw]">
-              <h2 className="text-3xl font-extrabold leading-tight lg:text-[2.6vw]">
+              <h2 className="text-[2rem] font-extrabold leading-tight lg:text-[2.6vw]">
                 Solicite o Seu Orçamento<span className="text-sun">.</span>
               </h2>
-              <p className="mt-3 text-sm leading-7 text-white/70 lg:mt-[1vw] lg:text-[length:max(1vw,18.0px)] lg:leading-[1.7]">
+              <p className="mt-3 text-base leading-7 text-white/70 lg:mt-[1vw] lg:text-[length:max(1vw,18.0px)] lg:leading-[1.7]">
                 Conte o que está acontecendo no imóvel. Um engenheiro analisa o seu caso e retorna com a proposta.
               </p>
             </div>
@@ -52,7 +52,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
             <p className={`mt-3 max-w-[16rem] lg:mt-[0.8vw] lg:max-w-[18vw] ${body}`}>
               Laudos, vistorias e perícias assinados por engenheiro habilitado.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-neutral-500 lg:mt-[1.2vw] lg:gap-x-[1vw] lg:text-[length:max(0.65vw,11.7px)]">
+            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-neutral-500 lg:mt-[1.2vw] lg:gap-x-[1vw] lg:text-[length:max(0.65vw,11.7px)]">
               <li><a href="/politica-de-privacidade" className="underline-offset-2 hover:text-ink hover:underline">Política de Privacidade</a></li>
               <li><a href="/politica-de-cookies" className="underline-offset-2 hover:text-ink hover:underline">Política de Cookies</a></li>
               <li><PreferenciasCookies className="underline-offset-2 hover:text-ink hover:underline" /></li>
@@ -88,7 +88,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
           </div>
         ))}
       </div>
-      <div className="flex flex-col gap-2 border-t border-neutral-200 paper px-6 pb-20 pt-5 text-xs text-neutral-500 lg:py-5 sm:flex-row sm:items-center sm:justify-between lg:px-[2.6vw] lg:text-[length:max(0.8vw,14.4px)]">
+      <div className="flex flex-col gap-2 border-t border-neutral-200 paper px-6 pb-20 pt-5 text-sm text-neutral-500 lg:py-5 sm:flex-row sm:items-center sm:justify-between lg:px-[2.6vw] lg:text-[length:max(0.8vw,14.4px)]">
         <p>© <Year /> KFK Vistorias &amp; Perícias. Todos os direitos reservados.</p>
         <p>
           Desenvolvido por{" "}

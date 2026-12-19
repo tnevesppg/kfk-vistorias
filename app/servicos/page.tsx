@@ -22,7 +22,7 @@ export default function ServicosPage() {
             <span aria-hidden className="text-neutral-400">→</span>
             <span className="text-neutral-400">Serviços</span>
           </p>
-          <h1 className="mt-6 text-[2.6rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]">
+          <h1 className="mt-6 text-[2.8rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]">
             Nossos serviços
             <br />
             <span className="accent">sem achismo</span>

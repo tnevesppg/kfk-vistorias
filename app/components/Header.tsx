@@ -125,7 +125,7 @@ export default function Header({ band = false }: { band?: boolean }) {
           <Link href="/orcamento" onClick={() => setOpen(false)} className="btn-sun w-full justify-center py-4 text-sm">
             Solicitar Orçamento
           </Link>
-          <p className="mt-5 text-center text-xs text-neutral-500">Rio de Janeiro, RJ · Seg a Sex, 08:00 - 18:00</p>
+          <p className="mt-5 text-center text-sm text-neutral-500">Rio de Janeiro, RJ · Seg a Sex, 08:00 - 18:00</p>
         </div>
       </div>
     </header>

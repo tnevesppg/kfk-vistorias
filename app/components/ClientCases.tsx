@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Cliente } from "@/lib/clientes";
 
-const label = "text-xs font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
+const label = "text-sm font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
 
 function Logo({ c }: { c: Cliente }) {
   return (
@@ -56,10 +56,10 @@ export default function ClientCases({ clientes }: { clientes: Cliente[] }) {
                     className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 transition-colors hover:bg-white/50 lg:min-h-[8.5vw] lg:grid-cols-[1fr_8vw] lg:gap-0 lg:py-[1.6vw] lg:pl-[3vw]"
                   >
                     <span className="flex flex-col gap-1.5">
-                      <span className="text-xl leading-tight tracking-[-0.02em] transition-colors duration-300 group-hover:text-brand lg:text-[length:max(1.6vw,28px)]">
+                      <span className="text-[1.35rem] leading-tight tracking-[-0.02em] transition-colors duration-300 group-hover:text-brand lg:text-[length:max(1.6vw,28px)]">
                         {x.titulo}
                       </span>
-                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500 lg:text-[length:max(0.9vw,16px)]">
+                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-neutral-500 lg:text-[length:max(0.9vw,16px)]">
                         {x.servico}
                         {x.andamento && <Andamento />}
                       </span>

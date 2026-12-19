@@ -9,8 +9,8 @@ import JsonLd from "../../components/JsonLd";
 import { ORG_ID, abs, pagina, resumir, trilhaLd } from "@/lib/seo";
 
 const pad = "px-6 lg:px-[4.2vw]";
-const label = "text-xs font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
-const body = "text-[15px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.95vw,17.1px)]";
+const label = "text-sm font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
+const body = "text-[17px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.95vw,17.1px)]";
 
 // every case is prerendered from generateStaticParams; skip the dev-only instant-navigation check on params
 export const instant = false;
@@ -90,7 +90,7 @@ export default async function CasePage({ params }: PageProps<"/clientes/[slug]">
                 <Andamento />
               </div>
             )}
-            <h1 className="load-rise mt-5 text-[2.6rem] leading-[1.04] tracking-[-0.03em] lg:mt-[1.4vw] lg:text-[4.6vw]" style={{ ["--d" as string]: "120ms" }}>
+            <h1 className="load-rise mt-5 text-[2.8rem] leading-[1.04] tracking-[-0.03em] lg:mt-[1.4vw] lg:text-[4.6vw]" style={{ ["--d" as string]: "120ms" }}>
               {caso.titulo}
             </h1>
           </div>
@@ -116,16 +116,16 @@ export default async function CasePage({ params }: PageProps<"/clientes/[slug]">
       <div className={`${pad} border-b border-neutral-200`}>
         <div className="grid sm:grid-cols-3">
           <div className="py-5 lg:py-[1.6vw]">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]">Cliente</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]">Cliente</p>
             <p className="mt-2 text-base lg:mt-[0.5vw] lg:text-[length:max(1.2vw,21px)]">{cliente.nome}</p>
           </div>
           <div className="border-t border-neutral-200 py-5 sm:col-span-2 sm:border-l sm:border-t-0 sm:pl-5 lg:py-[1.6vw] lg:pl-[2vw]">
             {caso.equipamentos.length > 0 ? (
               <>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]">Equipamentos usados</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]">Equipamentos usados</p>
             <div className="mt-3 flex flex-wrap gap-2 lg:mt-[0.7vw]">
               {caso.equipamentos.map((e) => (
-                <a key={e} href="/equipamentos" className="border border-neutral-300 bg-white px-3 py-1 text-[13px] hover:border-ink lg:text-[length:max(0.78vw,14px)]">
+                <a key={e} href="/equipamentos" className="border border-neutral-300 bg-white px-3 py-1 text-[15px] hover:border-ink lg:text-[length:max(0.78vw,14px)]">
                   {e}
                 </a>
               ))}
@@ -133,7 +133,7 @@ export default async function CasePage({ params }: PageProps<"/clientes/[slug]">
               </>
             ) : (
               <>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]">Serviço</p>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]">Serviço</p>
                 <p className="mt-2 text-base lg:mt-[0.5vw] lg:text-[length:max(1.2vw,21px)]">{caso.servico}</p>
               </>
             )}
@@ -169,13 +169,13 @@ function CaseBlock({ n, title, paras, dark = false, lead = false }: { n: string;
             <span aria-hidden className="h-2 w-2 bg-sun" />
             {n}
           </p>
-          <h2 className="mt-4 text-[1.9rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.4vw,40px)]">{title}</h2>
+          <h2 className="mt-4 text-[2.05rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.4vw,40px)]">{title}</h2>
         </div>
         <div className={`space-y-5 pb-12 lg:col-span-2 lg:space-y-[1.4vw] lg:border-l lg:py-[5vw] lg:pl-[3vw] ${dark ? "lg:border-white/15" : "lg:border-neutral-200"}`}>
           {paras.map((p, i) => (
             <div key={i}>
               {lead && i === 0 ? (
-                <p className="text-[1.4rem] leading-[1.3] tracking-[-0.02em] lg:text-[length:max(1.7vw,30px)]">{p}</p>
+                <p className="text-[1.5rem] leading-[1.3] tracking-[-0.02em] lg:text-[length:max(1.7vw,30px)]">{p}</p>
               ) : (
                 <p className={`${body} max-w-[46rem] lg:max-w-[44vw] ${dark ? "!text-white/85" : ""}`}>{p}</p>
               )}
@@ -209,10 +209,10 @@ function CaseLink({ to, dir }: { to: (typeof allCases)[number]; dir: "prev" | "n
       </span>
       <span className="min-w-0 flex-1">
         <span className={`${label} block text-neutral-400`}>{isNext ? "Próximo case" : "Case anterior"}</span>
-        <span className="mt-2 block text-[1.2rem] leading-[1.15] tracking-[-0.02em] transition-colors duration-300 group-hover:text-brand lg:mt-[0.6vw] lg:text-[length:max(1.35vw,24px)]">
+        <span className="mt-2 block text-[1.3rem] leading-[1.15] tracking-[-0.02em] transition-colors duration-300 group-hover:text-brand lg:mt-[0.6vw] lg:text-[length:max(1.35vw,24px)]">
           {to.caso.titulo}
         </span>
-        <span className="mt-2 block text-sm text-neutral-500 lg:mt-[0.6vw] lg:text-[length:max(0.9vw,16px)]">
+        <span className="mt-2 block text-base text-neutral-500 lg:mt-[0.6vw] lg:text-[length:max(0.9vw,16px)]">
           {to.cliente.nome} · {to.caso.servico}
         </span>
       </span>

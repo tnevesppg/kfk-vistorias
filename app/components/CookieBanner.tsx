@@ -25,7 +25,7 @@ const CATEGORIAS = [
 ] as const;
 
 const botao =
-  "inline-flex flex-1 items-center justify-center border px-3 py-3 text-center text-[11px] font-semibold uppercase leading-tight tracking-[0.06em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "inline-flex flex-1 items-center justify-center border px-3 py-3 text-center text-[13px] font-semibold uppercase leading-tight tracking-[0.06em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const rejeitar = `${botao} border-ink text-ink hover:bg-ink hover:text-white`;
 const personalizar = `${botao} border-neutral-300 text-ink hover:border-ink`;
 const aceitar = `${botao} border-sun bg-sun text-ink hover:border-brand hover:bg-brand hover:text-white`;
@@ -114,7 +114,7 @@ export default function CookieBanner() {
 
       {!painel ? (
         <>
-          <p id="cookies-texto" className="mt-3 text-sm leading-6 text-neutral-700">
+          <p id="cookies-texto" className="mt-3 text-base leading-6 text-neutral-700">
             Usamos armazenamento no seu navegador para o site funcionar e, só se você permitir, para lembrar preferências e entender o uso. Você pode aceitar, rejeitar ou escolher. Saiba mais na{" "}
             <a href="/politica-de-cookies" className="underline hover:text-brand">
               Política de Cookies
@@ -139,15 +139,15 @@ export default function CookieBanner() {
         </>
       ) : (
         <>
-          <p id="cookies-texto" className="mt-3 text-sm leading-6 text-neutral-700">
+          <p id="cookies-texto" className="mt-3 text-base leading-6 text-neutral-700">
             Escolha o que pode ser usado. Você muda de ideia quando quiser, pelo link “Preferências de cookies” no rodapé.
           </p>
           <ul className="mt-4 divide-y divide-neutral-200 border-y border-neutral-200">
             {CATEGORIAS.map((c) => (
               <li key={c.chave} className="flex items-start justify-between gap-4 py-4">
                 <div>
-                  <p className="text-sm font-semibold">{c.titulo}</p>
-                  <p className="mt-1 text-[13px] leading-5 text-neutral-600">{c.texto}</p>
+                  <p className="text-base font-semibold">{c.titulo}</p>
+                  <p className="mt-1 text-[15px] leading-5 text-neutral-600">{c.texto}</p>
                 </div>
                 {c.chave === "necessarios" ? (
                   <Chave ligado travado rotulo="Necessários, sempre ativos" />

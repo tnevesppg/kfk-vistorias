@@ -15,7 +15,7 @@ export default function Faq() {
                 className="border-b border-neutral-200"
                 btnClassName="py-5 lg:py-[1.5vw]"
                 plusClassName="h-9 w-9 lg:h-[2.2vw] lg:w-[2.2vw] lg:min-h-9 lg:min-w-9"
-                bodyClassName="pb-6 text-[15px] leading-[1.7] text-neutral-600 lg:max-w-[44vw] lg:pb-[1.8vw] lg:text-[length:max(1vw,18.0px)] lg:leading-[1.7]"
+                bodyClassName="pb-6 text-[17px] leading-[1.7] text-neutral-600 lg:max-w-[44vw] lg:pb-[1.8vw] lg:text-[length:max(1vw,18.0px)] lg:leading-[1.7]"
                 head={<span className="text-base font-semibold lg:text-[length:max(1.25vw,22.5px)] lg:leading-[1.35]">{f.q}</span>}
               >
                 {f.a}
@@ -24,7 +24,7 @@ export default function Faq() {
           ))}
         </div>
         <Reveal className="max-lg:-order-1">
-          <h2 className="heading text-[2.6rem] leading-[1.02] lg:text-[2.3vw] lg:[writing-mode:vertical-rl]">Dúvidas Frequentes <span className="text-sun">.</span></h2>
+          <h2 className="heading text-[2.8rem] leading-[1.02] lg:text-[2.3vw] lg:[writing-mode:vertical-rl]">Dúvidas Frequentes <span className="text-sun">.</span></h2>
         </Reveal>
       </div>
     </section>

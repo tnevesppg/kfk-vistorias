@@ -3,6 +3,8 @@
  * and the Server Action (the real gate: it runs even when JavaScript is off or bypassed).
  */
 
+import { fotosDe, validarFotos } from "./fotos";
+
 export type Tipo = "contato" | "orcamento";
 export type Erros = Partial<Record<string, string>>;
 
@@ -31,6 +33,7 @@ export const REGRAS: Record<Tipo, Record<string, Regra>> = {
     email: { rotulo: "E-mail", obrigatorio: true, checar: email },
     servico: { rotulo: "Serviço", obrigatorio: true },
     mensagem: { rotulo: "O que está acontecendo no imóvel", obrigatorio: true, checar: minimo(10, "na descrição") },
+    fotos: { rotulo: "Fotos" },
     aceite: { rotulo: "Concordância com o contato", obrigatorio: true },
   },
 };
@@ -54,6 +57,11 @@ export function validarCampo(tipo: Tipo, nome: string, valor: string): string | 
 export function validar(tipo: Tipo, fd: FormData): Erros {
   const erros: Erros = {};
   for (const nome of Object.keys(REGRAS[tipo])) {
+    if (nome === "fotos") {
+      const e = tipo === "orcamento" ? validarFotos(fotosDe(fd)) : null;
+      if (e) erros.fotos = e;
+      continue;
+    }
     const e = validarCampo(tipo, nome, String(fd.get(nome) ?? ""));
     if (e) erros[nome] = e;
   }

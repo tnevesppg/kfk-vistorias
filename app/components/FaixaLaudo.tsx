@@ -6,11 +6,11 @@ export default function FaixaLaudo({ titulo, texto }: { titulo: string; texto: s
       style={{ backgroundImage: "url(/photos/vector-footer.png)" }}
     >
       <div className="lg:max-w-[52vw]">
-        <h2 className="text-3xl font-extrabold leading-tight lg:text-[2.6vw]">
+        <h2 className="text-[2rem] font-extrabold leading-tight lg:text-[2.6vw]">
           {titulo}
           <span className="text-sun">.</span>
         </h2>
-        <p className="mt-3 text-sm leading-7 text-white/70 lg:mt-[1vw] lg:text-[length:max(1vw,18.0px)] lg:leading-[1.7]">{texto}</p>
+        <p className="mt-3 text-base leading-7 text-white/70 lg:mt-[1vw] lg:text-[length:max(1vw,18.0px)] lg:leading-[1.7]">{texto}</p>
       </div>
     </div>
   );

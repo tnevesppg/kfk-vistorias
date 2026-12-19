@@ -1,6 +1,7 @@
 "use server";
 
 import nodemailer from "nodemailer";
+import { fotosDe, pareceFoto } from "@/lib/fotos";
 import { rotulos, validar, type Erros, type Tipo } from "@/lib/validacao";
 
 /**
@@ -83,12 +84,29 @@ export async function enviarMensagem(tipo: Tipo, _anterior: Estado, fd: FormData
   });
 
   const linhas = dados.filter(([, v]) => v);
+
+  // photos (Orçamento only): the declared type is checked in `validar`, the content here
+  const anexos: { filename: string; content: Buffer; contentType: string }[] = [];
+  if (tipo === "orcamento") {
+    for (const [i, f] of fotosDe(fd).entries()) {
+      const bytes = Buffer.from(await f.arrayBuffer());
+      if (!pareceFoto(bytes)) {
+        return { ok: false, mensagem: "Preencha corretamente: Fotos.", erros: { fotos: "Um dos arquivos não é uma foto válida." } };
+      }
+      const base = f.name.replace(/\.[^.]+$/, "").replace(/[^\w.-]+/g, "-").slice(0, 60) || "foto";
+      const ext = f.type === "image/jpeg" ? "jpg" : f.type.split("/")[1];
+      anexos.push({ filename: `foto-${String(i + 1).padStart(2, "0")}-${base}.${ext}`, content: bytes, contentType: f.type });
+    }
+    if (anexos.length) linhas.push(["Fotos", `${anexos.length} anexada${anexos.length > 1 ? "s" : ""} a este e-mail`]);
+  }
+
   try {
     await transporte.sendMail({
       from: `"Site KFK Vistorias" <${MAIL_FROM || SMTP_USER}>`,
       to: MAIL_TO,
       replyTo: `"${nome.replace(/"/g, "")}" <${email}>`,
       subject: `${def.assunto}: ${nome}`,
+      attachments: anexos,
       text: linhas.map(([r, v]) => `${r}: ${v}`).join("\n\n"),
       html: linhas
         .map(([r, v]) => `<p><strong>${escapar(r)}</strong><br>${escapar(v).replace(/\n/g, "<br>")}</p>`)

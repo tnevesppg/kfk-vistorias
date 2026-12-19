@@ -13,8 +13,8 @@ export const metadata: Metadata = pagina({
 });
 
 const pad = "px-6 lg:px-[4.2vw]";
-const label = "text-xs font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
-const body = "text-[15px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.95vw,17.1px)]";
+const label = "text-sm font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
+const body = "text-[17px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.95vw,17.1px)]";
 
 export default function EquipamentosPage() {
   return (
@@ -26,7 +26,7 @@ export default function EquipamentosPage() {
           <span aria-hidden className="text-neutral-400">→</span>
           <span className="text-neutral-400">Equipamentos</span>
         </p>
-        <h1 className="load-rise mt-6 text-[2.6rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]" style={{ ["--d" as string]: "120ms" }}>
+        <h1 className="load-rise mt-6 text-[2.8rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]" style={{ ["--d" as string]: "120ms" }}>
           Diagnóstico com
           <br />
           <span className="accent">instrumento certo</span>
@@ -39,7 +39,7 @@ export default function EquipamentosPage() {
             <p className={label}>Nossos equipamentos</p>
           </div>
           <Reveal variant="left" className="border-t border-neutral-200 py-8 lg:col-span-2 lg:border-l lg:border-t-0 lg:py-[3vw] lg:pl-[3vw]">
-            <p className="text-[1.6rem] leading-[1.2] tracking-[-0.02em] lg:text-[length:max(1.9vw,34px)]">
+            <p className="text-[1.75rem] leading-[1.2] tracking-[-0.02em] lg:text-[length:max(1.9vw,34px)]">
               Medimos antes de concluir. Ensaios não destrutivos e equipamentos de precisão dão base técnica a cada laudo.
             </p>
             <p className={`${body} mt-5 max-w-[40rem] lg:mt-[1.6vw] lg:max-w-[40vw]`}>
@@ -66,10 +66,10 @@ export default function EquipamentosPage() {
                 <div className="flex flex-1 flex-col p-6 lg:p-[1.8vw]">
                   <p className="flex items-baseline justify-between gap-4 text-sm text-neutral-400 lg:text-[length:max(0.85vw,15.3px)]">
                     <span>{String(i + 1).padStart(2, "0")}</span>
-                    {e.marca && <span className="text-[11px] font-semibold uppercase tracking-[0.06em] lg:text-[length:max(0.7vw,12.6px)]">{e.marca}</span>}
+                    {e.marca && <span className="text-[13px] font-semibold uppercase tracking-[0.06em] lg:text-[length:max(0.7vw,12.6px)]">{e.marca}</span>}
                   </p>
-                  <h2 className="mt-3 text-xl leading-tight tracking-[-0.02em] lg:mt-[0.8vw] lg:text-[length:max(1.5vw,26px)]">{e.nome}</h2>
-                  <p className="mt-3 text-[14px] leading-[1.65] text-neutral-600 lg:mt-[0.8vw] lg:text-[length:max(0.86vw,15.5px)]">{e.uso}</p>
+                  <h2 className="mt-3 text-[1.35rem] leading-tight tracking-[-0.02em] lg:mt-[0.8vw] lg:text-[length:max(1.5vw,26px)]">{e.nome}</h2>
+                  <p className="mt-3 text-[16px] leading-[1.65] text-neutral-600 lg:mt-[0.8vw] lg:text-[length:max(0.86vw,15.5px)]">{e.uso}</p>
                 </div>
               </div>
             </Reveal>
@@ -77,10 +77,10 @@ export default function EquipamentosPage() {
           {/* closes the last row of the 4-column grid */}
           <Reveal variant="fade" delay={180} className="bg-ink text-white">
             <div className="flex h-full min-h-64 flex-col justify-between p-6 lg:p-[1.8vw]">
-              <p className="text-2xl leading-[1.15] tracking-[-0.02em] lg:text-[length:max(1.7vw,30px)]">
+              <p className="text-[1.625rem] leading-[1.15] tracking-[-0.02em] lg:text-[length:max(1.7vw,30px)]">
                 Precisa de um ensaio específico<span className="text-sun">?</span>
               </p>
-              <a href="/orcamento" className="mt-8 inline-flex items-center gap-2 self-start border-b border-white pb-1 text-xs font-semibold uppercase tracking-[0.04em] hover:text-sun lg:text-[length:max(0.75vw,13.5px)]">
+              <a href="/orcamento" className="mt-8 inline-flex items-center gap-2 self-start border-b border-white pb-1 text-sm font-semibold uppercase tracking-[0.04em] hover:text-sun lg:text-[length:max(0.75vw,13.5px)]">
                 <span aria-hidden className="h-2 w-2 bg-sun" />
                 Solicite um orçamento
               </a>

@@ -158,7 +158,7 @@ export function Alerta({
       {alerta && (
         <div
           role="alert"
-          className={`flex items-start gap-3 rounded-md border px-4 py-3 text-sm leading-6 lg:text-[length:max(0.9vw,15px)] ${
+          className={`flex items-start gap-3 rounded-md border px-4 py-3 text-base leading-6 lg:text-[length:max(0.9vw,15px)] ${
             alerta.ok ? "border-[#badbcc] bg-[#d1e7dd] text-[#0f5132]" : "border-[#f5c2c7] bg-[#f8d7da] text-[#842029]"
           }`}
         >
@@ -189,7 +189,7 @@ export function Erro({ tipo, nome, erros }: { tipo: Tipo; nome: string; erros: E
   return (
     <span
       id={`${tipo}-${nome}-erro`}
-      className="mt-2 flex items-start gap-1.5 text-xs font-medium normal-case tracking-normal text-[#dc3545] lg:text-[length:max(0.75vw,13px)]"
+      className="mt-2 flex items-start gap-1.5 text-sm font-medium normal-case tracking-normal text-[#dc3545] lg:text-[length:max(0.75vw,13px)]"
     >
       <svg viewBox="0 0 16 16" aria-hidden className="mt-px h-3.5 w-3.5 shrink-0" fill="currentColor">
         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />

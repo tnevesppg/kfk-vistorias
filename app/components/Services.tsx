@@ -31,7 +31,7 @@ function More({ s, className = "" }: { s: (typeof feat)[number]; className?: str
     <a
       href={href}
       aria-label={`Veja nossos serviços: ${s.title}`}
-      className={`group inline-flex items-center gap-2 border-b border-sun pb-0.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink lg:text-[length:max(0.65vw,11.7px)] ${className}`}
+      className={`group inline-flex items-center gap-2 border-b border-sun pb-0.5 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink lg:text-[length:max(0.65vw,11.7px)] ${className}`}
     >
       Veja nossos serviços <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
     </a>
@@ -41,10 +41,10 @@ function More({ s, className = "" }: { s: (typeof feat)[number]; className?: str
 function Item({ s, w, right = false }: { s: (typeof feat)[number]; w: string; right?: boolean }) {
   return (
     <Reveal className={`lg:w-max ${right ? "lg:text-right" : ""}`} style={{ ["--w" as string]: w }}>
-      <h3 className="text-xl font-bold text-[#0c0c0c] lg:whitespace-nowrap lg:text-[length:max(1.55vw,27.9px)] lg:leading-[1.4]">
+      <h3 className="text-[1.35rem] font-bold text-[#0c0c0c] lg:whitespace-nowrap lg:text-[length:max(1.55vw,27.9px)] lg:leading-[1.4]">
         <span>{s.n}. {s.title}</span>
       </h3>
-      <p className={`mt-4 max-w-sm text-[15px] leading-[1.7] text-[#0c0c0c] lg:mt-[1vw] lg:w-[var(--w)] lg:max-w-none lg:text-[length:max(0.88vw,15.8px)] lg:leading-[1.5] ${right ? "lg:ml-auto" : ""}`}>{s.text}</p>
+      <p className={`mt-4 max-w-sm text-[17px] leading-[1.7] text-[#0c0c0c] lg:mt-[1vw] lg:w-[var(--w)] lg:max-w-none lg:text-[length:max(0.88vw,15.8px)] lg:leading-[1.5] ${right ? "lg:ml-auto" : ""}`}>{s.text}</p>
       <More s={s} className="mt-4 lg:mt-[1.1vw]" />
     </Reveal>
   );
@@ -65,7 +65,7 @@ export default function Services() {
       />
       <div className="relative mx-auto md:max-w-2xl lg:hidden">
         <Reveal>
-          <h2 className="heading text-[2.6rem] leading-[1.02]">Do diagnóstico ao laudo<span className="text-sun">.</span></h2>
+          <h2 className="heading text-[2.8rem] leading-[1.02]">Do diagnóstico ao laudo<span className="text-sun">.</span></h2>
           <span className="rule mt-5 w-14" />
         </Reveal>
         <div className="mt-12 space-y-14">
@@ -82,8 +82,8 @@ export default function Services() {
                 <span className="absolute left-0 top-0 grid h-12 w-14 place-items-center bg-sun text-lg font-extrabold text-ink">{s.n}</span>
               </Reveal>
               <Reveal delay={80}>
-                <h3 className="mt-6 text-[1.4rem] font-bold leading-tight text-[#0c0c0c]">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.7] text-neutral-700">{s.text}</p>
+                <h3 className="mt-6 text-[1.5rem] font-bold leading-tight text-[#0c0c0c]">{s.title}</h3>
+                <p className="mt-3 text-[17px] leading-[1.7] text-neutral-700">{s.text}</p>
                 <More s={s} className="mt-4" />
               </Reveal>
             </article>
@@ -118,7 +118,7 @@ export default function Services() {
         {/* right column: vertical heading on top, third item at the bottom */}
         <div className="relative lg:min-h-[52vw]">
           <Reveal className="lg:absolute lg:left-[26%] lg:top-[3vw]">
-            <h2 className="heading text-4xl lg:text-[2.6vw] lg:[writing-mode:vertical-rl]">Do diagnóstico ao laudo.</h2>
+            <h2 className="heading text-[2.4rem] lg:text-[2.6vw] lg:[writing-mode:vertical-rl]">Do diagnóstico ao laudo.</h2>
           </Reveal>
           <div className="mt-8 lg:absolute lg:bottom-[9vw] lg:left-0 lg:mt-0">
             <Item s={feat[2]} w="17vw" />

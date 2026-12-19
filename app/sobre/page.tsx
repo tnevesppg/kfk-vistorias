@@ -34,9 +34,9 @@ const normas = [
 ];
 
 const pad = "px-6 lg:px-[4.2vw]";
-const label = "text-xs font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
-const lead = "text-[1.6rem] leading-[1.2] tracking-[-0.02em] lg:text-[length:max(1.9vw,34px)]";
-const body = "text-[15px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.95vw,17.1px)]";
+const label = "text-sm font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
+const lead = "text-[1.75rem] leading-[1.2] tracking-[-0.02em] lg:text-[length:max(1.9vw,34px)]";
+const body = "text-[17px] leading-[1.75] text-neutral-700 lg:text-[length:max(0.95vw,17.1px)]";
 const cell = "border-t border-neutral-200 py-8 lg:border-l lg:border-t-0 lg:py-[3vw] lg:first:border-l-0";
 
 export default function SobrePage() {
@@ -52,7 +52,7 @@ export default function SobrePage() {
           <span aria-hidden className="text-neutral-400">→</span>
           <span className="text-neutral-400">Sobre</span>
         </p>
-        <h1 className="mt-6 text-[2.6rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]">
+        <h1 className="mt-6 text-[2.8rem] leading-[1.04] tracking-[-0.03em] lg:mt-[2vw] lg:text-[5.2vw]">
           Conhecemos a obra
           <br />
           <span className="accent">por dentro</span>
@@ -97,7 +97,7 @@ export default function SobrePage() {
         <div className="grid lg:grid-cols-3">
           <div className={cell}>
             <p className={label}>Normas e referências</p>
-            <h2 className="mt-4 text-[1.6rem] leading-[1.15] tracking-[-0.02em] lg:mt-[1.2vw] lg:text-[length:max(1.9vw,34px)]">Normas como ferramenta de trabalho</h2>
+            <h2 className="mt-4 text-[1.75rem] leading-[1.15] tracking-[-0.02em] lg:mt-[1.2vw] lg:text-[length:max(1.9vw,34px)]">Normas como ferramenta de trabalho</h2>
             <p className={`${body} mt-5 lg:mt-[1.6vw] lg:max-w-[22vw]`}>
               Cada laudo segue as normas técnicas aplicáveis da ABNT e é registrado com ART/RRT, para que a conclusão se sustente diante de qualquer parte.
             </p>
@@ -120,7 +120,7 @@ export default function SobrePage() {
         <Reveal variant="zoom" className="grid bg-neutral-200/70 lg:grid-cols-3">
           <div className="p-6 lg:p-[3vw]">
             <p className={label}>Compromisso</p>
-            <h2 className="mt-4 text-[1.9rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.2vw,38px)]">
+            <h2 className="mt-4 text-[2.05rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.2vw,38px)]">
               O laudo no centro,
               <br />a clareza em cada etapa
             </h2>
@@ -129,7 +129,7 @@ export default function SobrePage() {
             <p className={body}>
               Do contato ao laudo em quatro etapas claras: briefing, proposta, vistoria técnica e entrega do documento assinado por engenheiro.
             </p>
-            <a href="/servicos" className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-xs font-semibold uppercase tracking-[0.04em] hover:text-brand lg:mt-[2vw] lg:text-[length:max(0.75vw,13.5px)]">
+            <a href="/servicos" className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold uppercase tracking-[0.04em] hover:text-brand lg:mt-[2vw] lg:text-[length:max(0.75vw,13.5px)]">
               <span aria-hidden className="h-2 w-2 bg-sun" />
               Conheça os serviços
             </a>
@@ -145,7 +145,7 @@ export default function SobrePage() {
       {/* diferenciais: image + accordion */}
       <section className={`${pad} border-t border-neutral-200 py-10 lg:py-[4vw]`}>
         <p className={label}>Nosso diferencial</p>
-        <h2 className="mt-4 text-[1.9rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.2vw,38px)]">O nosso compromisso, a sua garantia</h2>
+        <h2 className="mt-4 text-[2.05rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.2vw,38px)]">O nosso compromisso, a sua garantia</h2>
         <div className="mt-10 grid gap-8 lg:mt-[4vw] lg:grid-cols-[1fr_1.3fr] lg:gap-0">
           <Reveal variant="wipe-x" className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[26vw] lg:mr-[3vw]">
             <div className="photo absolute inset-0">
@@ -165,7 +165,7 @@ export default function SobrePage() {
                   head={
                     <span className="flex items-baseline gap-4 lg:gap-[1.2vw]">
                       <span className="text-sm text-neutral-400 lg:text-[length:max(0.85vw,15.3px)]">0{i + 1}</span>
-                      <span className="text-xl leading-tight tracking-[-0.02em] lg:text-[length:max(1.9vw,34px)]">{x.t}</span>
+                      <span className="text-[1.35rem] leading-tight tracking-[-0.02em] lg:text-[length:max(1.9vw,34px)]">{x.t}</span>
                     </span>
                   }
                 >

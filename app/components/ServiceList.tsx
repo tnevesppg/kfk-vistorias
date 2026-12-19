@@ -26,12 +26,12 @@ export default function ServiceList() {
               <div className="relative col-span-3 row-start-2 aspect-[2/1] overflow-hidden lg:col-span-1 lg:row-start-auto lg:aspect-[300/156]">
                 <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 20vw, 90vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
               </div>
-              <h2 className="col-start-2 row-start-1 text-[2.1rem] leading-[1.04] tracking-[-0.03em] lg:col-start-auto lg:row-start-auto lg:text-[3vw]">
+              <h2 className="col-start-2 row-start-1 text-[2.25rem] leading-[1.04] tracking-[-0.03em] lg:col-start-auto lg:row-start-auto lg:text-[3vw]">
                 {s.line1}
                 <br />
                 <span className="accent">{s.line2}</span>
               </h2>
-              <p className="col-span-2 text-[15px] leading-[1.7] text-neutral-600 transition-colors duration-300 ease-in-out group-hover:text-white/75 lg:col-span-1 lg:text-[length:max(0.95vw,17.1px)]">
+              <p className="col-span-2 text-[17px] leading-[1.7] text-neutral-600 transition-colors duration-300 ease-in-out group-hover:text-white/75 lg:col-span-1 lg:text-[length:max(0.95vw,17.1px)]">
                 {s.text}
               </p>
               <span className="col-start-3 row-start-1 justify-self-end lg:col-start-auto lg:row-start-auto">

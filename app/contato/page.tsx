@@ -12,8 +12,8 @@ export const metadata: Metadata = pagina({
 });
 
 const pad = "px-6 lg:px-[4.2vw]";
-const label = "text-xs font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
-const small = "text-[11px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]";
+const label = "text-sm font-semibold uppercase tracking-[0.04em] lg:text-[length:max(0.8vw,14.4px)]";
+const small = "text-[13px] font-semibold uppercase tracking-[0.04em] text-neutral-500 lg:text-[length:max(0.7vw,12.6px)]";
 
 const endereco = "Rua 24 de Fevereiro, 07, Bonsucesso, Rio de Janeiro, RJ";
 
@@ -52,7 +52,7 @@ export default function ContatoPage() {
           <span className="text-neutral-400">Contato</span>
         </p>
         <div className="mt-6 grid gap-8 lg:mt-[2vw] lg:grid-cols-3 lg:gap-[3vw]">
-          <h1 className="load-rise text-[2.6rem] leading-[1.04] tracking-[-0.03em] lg:col-span-2 lg:text-[5.2vw]" style={{ ["--d" as string]: "120ms" }}>
+          <h1 className="load-rise text-[2.8rem] leading-[1.04] tracking-[-0.03em] lg:col-span-2 lg:text-[5.2vw]" style={{ ["--d" as string]: "120ms" }}>
             Fale com
             <br />
             <span className="accent">a gente</span>
@@ -116,10 +116,10 @@ export default function ContatoPage() {
             className="group -mx-6 flex min-h-52 flex-col justify-between gap-8 bg-ink px-6 py-8 text-white sm:mx-0 sm:border-l sm:border-t sm:border-neutral-200 lg:min-h-[17vw] lg:border-t-0 lg:px-[2vw] lg:py-[2.4vw]"
           >
             <span className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-white/60 lg:text-[length:max(0.7vw,12.6px)]">Orçamento</span>
+              <span className="text-[13px] font-semibold uppercase tracking-[0.04em] text-white/60 lg:text-[length:max(0.7vw,12.6px)]">Orçamento</span>
               <span aria-hidden className="h-2 w-2 bg-sun" />
             </span>
-            <span className="text-2xl leading-[1.15] tracking-[-0.02em] lg:text-[length:max(1.7vw,30px)]">
+            <span className="text-[1.625rem] leading-[1.15] tracking-[-0.02em] lg:text-[length:max(1.7vw,30px)]">
               Precisa de um laudo<span className="text-sun">?</span>
             </span>
             <span className={`${label} inline-flex items-center gap-2 self-start border-b border-white pb-1 transition-colors group-hover:border-sun group-hover:text-sun`}>
@@ -135,8 +135,8 @@ export default function ContatoPage() {
         <div className="grid lg:grid-cols-3">
           <div className="pb-8 pt-12 lg:py-[4vw] lg:pr-[3vw]">
             <p className={label}>Mensagem</p>
-            <h2 className="mt-4 text-[1.9rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.4vw,40px)]">Envie sua mensagem</h2>
-            <p className="mt-5 max-w-sm text-[15px] leading-[1.75] text-neutral-700 lg:mt-[1.6vw] lg:max-w-[22vw] lg:text-[length:max(0.95vw,17.1px)]">
+            <h2 className="mt-4 text-[2.05rem] leading-[1.1] tracking-[-0.03em] lg:mt-[1.2vw] lg:text-[length:max(2.4vw,40px)]">Envie sua mensagem</h2>
+            <p className="mt-5 max-w-sm text-[17px] leading-[1.75] text-neutral-700 lg:mt-[1.6vw] lg:max-w-[22vw] lg:text-[length:max(0.95vw,17.1px)]">
               Quanto mais detalhes sobre o imóvel e o problema, mais rápido conseguimos indicar o serviço certo.
             </p>
           </div>
