@@ -9,7 +9,8 @@ import { rotulos, validar, type Erros, type Tipo } from "@/lib/validacao";
  *
  * Environment (set on the host, never committed):
  *   SMTP_HOST, SMTP_PORT (465 = SSL, 587 = STARTTLS), SMTP_USER, SMTP_PASS
- *   MAIL_TO   where the messages arrive (today a provisional inbox; later contato@kfkvistorias.com.br)
+ *   MAIL_TO            where the Contato messages arrive (contato@kfkvistorias.com.br)
+ *   MAIL_TO_ORCAMENTO  where the Orçamento requests arrive (comercial@kfkvistorias.com.br); defaults to MAIL_TO
  *   MAIL_FROM sender shown in the inbox, defaults to SMTP_USER
  */
 
@@ -69,9 +70,10 @@ export async function enviarMensagem(tipo: Tipo, _anterior: Estado, fd: FormData
     return { ok: false, mensagem: `Preencha corretamente: ${rotulos(tipo, erros).join(", ")}.`, erros, valores };
   }
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_TO, MAIL_FROM } = process.env;
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
+  const MAIL_TO = tipo === "orcamento" ? process.env.MAIL_TO_ORCAMENTO || process.env.MAIL_TO : process.env.MAIL_TO;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !MAIL_TO) {
-    console.error("[mensagem] SMTP não configurado: defina SMTP_HOST, SMTP_USER, SMTP_PASS e MAIL_TO");
+    console.error("[mensagem] SMTP não configurado: defina SMTP_HOST, SMTP_USER, SMTP_PASS e MAIL_TO (e MAIL_TO_ORCAMENTO para os orçamentos)");
     return { ok: false, mensagem: ERRO };
   }
 
