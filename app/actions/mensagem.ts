@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { montarConfirmacao, podeResponder } from "@/lib/confirmacao";
 import { fotosDe, pareceFoto } from "@/lib/fotos";
+import { marcarEnviado, salvarLead } from "@/lib/leads";
 import { BRAND } from "@/lib/seo";
 import { rotulos, validar, type Erros, type Tipo } from "@/lib/validacao";
 
@@ -15,6 +16,8 @@ import { rotulos, validar, type Erros, type Tipo } from "@/lib/validacao";
  *   MAIL_TO            where the Contato messages arrive (contato@kfkvistorias.com.br)
  *   MAIL_TO_ORCAMENTO  where the Orçamento requests arrive (comercial@kfkvistorias.com.br); defaults to MAIL_TO
  *   MAIL_FROM sender shown in the inbox, defaults to SMTP_USER
+ *
+ * Every request is also saved in MySQL (lib/leads.ts) when DB_* are set, before the e-mail is sent.
  *
  * After the team's e-mail goes out, the visitor gets an automatic confirmation (fixed text, see
  * lib/confirmacao.ts). It never blocks or fails the form, and it is rate limited per address and IP.
@@ -115,6 +118,20 @@ export async function enviarMensagem(tipo: Tipo, _anterior: Estado, fd: FormData
     if (anexos.length) linhas.push(["Fotos", `${anexos.length} anexada${anexos.length > 1 ? "s" : ""} a este e-mail`]);
   }
 
+  // saved before the e-mail so the request survives an SMTP failure (no-op when the database is not configured)
+  const leadId = await salvarLead({
+    tipo,
+    nome,
+    email,
+    telefone: texto(fd, "telefone"),
+    assunto: texto(fd, "assunto"),
+    servico: texto(fd, "servico"),
+    local: texto(fd, "local"),
+    imovel: texto(fd, "imovel"),
+    mensagem: texto(fd, "mensagem", 5000),
+    fotos: anexos.length,
+  });
+
   try {
     await transporte.sendMail({
       from: `"Site KFK Vistorias" <${MAIL_FROM || SMTP_USER}>`,
@@ -131,6 +148,7 @@ export async function enviarMensagem(tipo: Tipo, _anterior: Estado, fd: FormData
     console.error("[mensagem] falha no envio:", e);
     return { ok: false, mensagem: ERRO };
   }
+  await marcarEnviado(leadId);
 
   // automatic confirmation to the visitor; a failure here is logged and never reaches the visitor
   try {

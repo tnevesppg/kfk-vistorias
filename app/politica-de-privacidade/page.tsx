@@ -62,7 +62,7 @@ const secoes: Secao[] = [
       "Seus dados ficam com a equipe da KFK e só são compartilhados quando necessário:",
       {
         lista: [
-          "Com fornecedores que mantêm o site funcionando, como a empresa de hospedagem e o serviço de e-mail que entrega as mensagens dos formulários. Eles tratam os dados em nosso nome e só para isso.",
+          "Com fornecedores que mantêm o site funcionando, como a empresa de hospedagem (onde também ficam guardados, em banco de dados, os pedidos enviados pelos formulários) e o serviço de e-mail que entrega as mensagens. Eles tratam os dados em nosso nome e só para isso.",
           "Com o WhatsApp, quando você escolhe conversar por ele.",
           ...(GTM_ID ? ["Com o Google (Tag Manager, ferramentas de medição e Google Ads), apenas se você permitir os cookies de estatísticas ou de marketing."] : []),
           "Com autoridades públicas, quando a lei ou uma ordem judicial exigir.",
@@ -74,7 +74,7 @@ const secoes: Secao[] = [
   {
     titulo: "Por quanto tempo guardamos",
     blocos: [
-      "Guardamos os dados dos formulários pelo tempo necessário para atender ao seu pedido e, se houver contratação, durante a relação e pelos prazos que a lei exigir. Depois disso, eliminamos ou anonimizamos, salvo quando a guarda for necessária para cumprir obrigação legal ou exercer direitos em processo.",
+      "Registramos em banco de dados os pedidos enviados pelos formulários (nome, e-mail, telefone, a mensagem e o momento em que você concordou com o contato; as fotos ficam só no e-mail). Guardamos esses dados pelo tempo necessário para atender ao seu pedido e, se houver contratação, durante a relação e pelos prazos que a lei exigir. Depois disso, eliminamos ou anonimizamos, salvo quando a guarda for necessária para cumprir obrigação legal ou exercer direitos em processo.",
     ],
   },
   {
