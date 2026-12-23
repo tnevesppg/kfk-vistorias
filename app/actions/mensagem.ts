@@ -1,7 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import nodemailer from "nodemailer";
+import { montarConfirmacao, podeResponder } from "@/lib/confirmacao";
 import { fotosDe, pareceFoto } from "@/lib/fotos";
+import { BRAND } from "@/lib/seo";
 import { rotulos, validar, type Erros, type Tipo } from "@/lib/validacao";
 
 /**
@@ -12,13 +15,23 @@ import { rotulos, validar, type Erros, type Tipo } from "@/lib/validacao";
  *   MAIL_TO            where the Contato messages arrive (contato@kfkvistorias.com.br)
  *   MAIL_TO_ORCAMENTO  where the Orçamento requests arrive (comercial@kfkvistorias.com.br); defaults to MAIL_TO
  *   MAIL_FROM sender shown in the inbox, defaults to SMTP_USER
+ *
+ * After the team's e-mail goes out, the visitor gets an automatic confirmation (fixed text, see
+ * lib/confirmacao.ts). It never blocks or fails the form, and it is rate limited per address and IP.
  */
 
 /**
  * `erros` holds one message per failing field; `valores` echoes what was sent so the form can
  * be filled back in when the page re-renders after a submission made without JavaScript.
  */
-export type Estado = { ok: boolean; mensagem: string; erros?: Erros; valores?: Record<string, string> } | null;
+export type Estado = {
+  ok: boolean;
+  mensagem: string;
+  erros?: Erros;
+  valores?: Record<string, string>;
+  /** true only when the e-mail really went out (not for the honeypot), so the page can report a lead */
+  lead?: boolean;
+} | null;
 
 const CAMPOS: Record<Tipo, { assunto: string; campos: [string, string][] }> = {
   contato: {
@@ -119,8 +132,30 @@ export async function enviarMensagem(tipo: Tipo, _anterior: Estado, fd: FormData
     return { ok: false, mensagem: ERRO };
   }
 
+  // automatic confirmation to the visitor; a failure here is logged and never reaches the visitor
+  try {
+    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || null;
+    if (podeResponder(email, ip)) {
+      const { assunto, text, html } = montarConfirmacao(tipo, nome);
+      await transporte.sendMail({
+        from: `"${BRAND}" <${MAIL_FROM || SMTP_USER}>`,
+        to: { name: nome.replace(/[\r\n"<>]/g, " "), address: email },
+        replyTo: MAIL_TO,
+        subject: assunto,
+        text,
+        html,
+        headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
+      });
+    } else {
+      console.warn("[mensagem] confirmação não enviada: limite por e-mail/IP atingido");
+    }
+  } catch (e) {
+    console.error("[mensagem] falha na confirmação ao visitante:", e);
+  }
+
   return {
     ok: true,
+    lead: true,
     mensagem:
       tipo === "orcamento"
         ? "Solicitação enviada. Um engenheiro retorna com a proposta em breve."

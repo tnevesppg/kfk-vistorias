@@ -43,7 +43,12 @@ export function useEnvio(tipo: Tipo) {
 
   useEffect(() => {
     if (estado?.ok) ref.current?.reset();
-  }, [estado]);
+    // tells Tag Manager a lead was sent (no personal data in the event); it only fires for a real send
+    if (estado?.lead) {
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      (w.dataLayer ??= []).push({ event: "generate_lead", form_type: tipo });
+    }
+  }, [estado, tipo]);
 
   // bring the alert into view whenever it changes to a new message
   useEffect(() => {
