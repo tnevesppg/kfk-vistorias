@@ -103,3 +103,37 @@ export async function marcarEnviado(id: number | null) {
     console.error("[leads] falha ao marcar envio:", e);
   }
 }
+
+export type LeadRegistro = Lead & { id: number; criadoEm: Date; emailEnviado: boolean; status: string };
+
+/** The most recent leads first; null when the database is not configured or the query failed. */
+export async function listarLeads(limite = 200): Promise<LeadRegistro[] | null> {
+  try {
+    const pool = await banco();
+    if (!pool) return null;
+    const [linhas] = await pool.query(
+      `SELECT id, criado_em, tipo, nome, email, telefone, assunto, servico, local_imovel, tipo_imovel, mensagem, fotos, email_enviado, status
+       FROM leads ORDER BY id DESC LIMIT ?`,
+      [limite],
+    );
+    return (linhas as Record<string, unknown>[]).map((r) => ({
+      id: Number(r.id),
+      criadoEm: r.criado_em as Date,
+      tipo: r.tipo as Tipo,
+      nome: String(r.nome),
+      email: String(r.email),
+      telefone: String(r.telefone),
+      assunto: String(r.assunto),
+      servico: String(r.servico),
+      local: String(r.local_imovel),
+      imovel: String(r.tipo_imovel),
+      mensagem: String(r.mensagem),
+      fotos: Number(r.fotos),
+      emailEnviado: !!r.email_enviado,
+      status: String(r.status),
+    }));
+  } catch (e) {
+    console.error("[leads] falha ao listar:", e);
+    return null;
+  }
+}
