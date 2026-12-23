@@ -48,11 +48,12 @@ const secoes: Secao[] = [
             ["Responder ao seu contato e preparar a proposta de serviço que você pediu", "Procedimentos preliminares a contrato, a pedido do titular (art. 7º, V), e o seu consentimento ao marcar a caixa do formulário (art. 7º, I)"],
             ["Manter o site seguro e funcionando, e evitar fraudes e envios automáticos", "Legítimo interesse (art. 7º, IX)"],
             ["Guardar registros que a lei exige ou para nos defendermos em processos", "Cumprimento de obrigação legal e exercício regular de direitos (art. 7º, II e VI)"],
-            ["Lembrar preferências opcionais e, se um dia usarmos, medir o uso do site", "Seu consentimento (art. 7º, I), pelo aviso de cookies"],
+            ["Lembrar preferências opcionais e medir o uso do site", "Seu consentimento (art. 7º, I), pelo aviso de cookies"],
+            ["Medir o resultado dos nossos anúncios no Google e mostrar anúncios mais adequados a você (Google Ads)", "Seu consentimento (art. 7º, I), pela categoria “Marketing” do aviso de cookies"],
           ],
         },
       },
-      "Não vendemos seus dados e não os usamos para publicidade de terceiros.",
+      "Não vendemos seus dados e não os repassamos para publicidade de terceiros. Os anúncios da KFK no Google só usam cookies de marketing se você permitir, e você pode retirar essa permissão quando quiser nas preferências de cookies.",
     ],
   },
   {
@@ -63,7 +64,7 @@ const secoes: Secao[] = [
         lista: [
           "Com fornecedores que mantêm o site funcionando, como a empresa de hospedagem e o serviço de e-mail que entrega as mensagens dos formulários. Eles tratam os dados em nosso nome e só para isso.",
           "Com o WhatsApp, quando você escolhe conversar por ele.",
-          ...(GTM_ID ? ["Com o Google (Tag Manager e ferramentas de medição), apenas se você permitir os cookies de estatísticas."] : []),
+          ...(GTM_ID ? ["Com o Google (Tag Manager, ferramentas de medição e Google Ads), apenas se você permitir os cookies de estatísticas ou de marketing."] : []),
           "Com autoridades públicas, quando a lei ou uma ordem judicial exigir.",
         ],
       },
@@ -117,7 +118,7 @@ export default function PoliticaPrivacidadePage() {
       titulo="Política de"
       destaque="Privacidade"
       resumo="Usamos seus dados só para responder ao seu pedido e manter o site seguro. Não vendemos nada a ninguém."
-      atualizado="16 de dezembro de 2026"
+      atualizado="23 de dezembro de 2026"
       secoes={secoes}
       path="/politica-de-privacidade"
     />

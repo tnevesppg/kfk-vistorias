@@ -2,7 +2,7 @@
  * The visitor's cookie choice, kept in this browser only (localStorage). Necessary storage is always allowed;
  * the other categories only run after an explicit yes. A choice expires after a year and is asked again.
  */
-export type Consent = { v: 1; functional: boolean; stats: boolean; ts: number };
+export type Consent = { v: 2; functional: boolean; stats: boolean; marketing: boolean; ts: number };
 
 export const CONSENT_KEY = "kfk-cookies";
 /** fired to open the preferences panel from anywhere (footer link) */
@@ -10,20 +10,23 @@ export const OPEN_EVENT = "kfk:cookie-prefs";
 /** fired after a choice is saved, with the Consent as `detail` */
 export const CHANGE_EVENT = "kfk:consent";
 
+/** Bump when the categories change: older choices are ignored and the notice is shown again. */
+export const CONSENT_VERSION = 2;
+
 const YEAR = 365 * 24 * 60 * 60 * 1000;
 
 export function readConsent(): Consent | null {
   try {
     const c = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null") as Consent | null;
-    if (!c || c.v !== 1 || typeof c.ts !== "number" || Date.now() - c.ts > YEAR) return null;
-    return { v: 1, functional: !!c.functional, stats: !!c.stats, ts: c.ts };
+    if (!c || c.v !== CONSENT_VERSION || typeof c.ts !== "number" || Date.now() - c.ts > YEAR) return null;
+    return { v: 2, functional: !!c.functional, stats: !!c.stats, marketing: !!c.marketing, ts: c.ts };
   } catch {
     return null;
   }
 }
 
-export function saveConsent(choice: Pick<Consent, "functional" | "stats">): Consent {
-  const c: Consent = { v: 1, functional: choice.functional, stats: choice.stats, ts: Date.now() };
+export function saveConsent(choice: Pick<Consent, "functional" | "stats" | "marketing">): Consent {
+  const c: Consent = { v: 2, functional: choice.functional, stats: choice.stats, marketing: choice.marketing, ts: Date.now() };
   try {
     localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
   } catch {

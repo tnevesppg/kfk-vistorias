@@ -13,28 +13,34 @@ function gtag(..._args: unknown[]) {
   layer().push(arguments);
 }
 
+const NEGADO = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" } as const;
+
+/** Consent Mode v2 signals for a saved choice: Estatísticas drive analytics, Marketing drives the three ad signals. */
+const sinais = (c: Consent | null) => {
+  const g = (ok: boolean) => (ok ? "granted" : "denied");
+  return { ad_storage: g(!!c?.marketing), ad_user_data: g(!!c?.marketing), ad_personalization: g(!!c?.marketing), analytics_storage: g(!!c?.stats) };
+};
+
 /**
- * Tag Manager, loaded only after the visitor allows "Estatísticas" in the cookie notice.
- * Consent Mode v2 starts denied and is updated with the choice, so tags that honour it stay off until allowed.
+ * Tag Manager, loaded only after the visitor allows "Estatísticas" or "Marketing" in the cookie notice.
+ * Consent Mode v2 starts denied on all four signals and is updated with the choice (also with "denied" when it is
+ * withdrawn), so tags that honour it stay off until allowed. The default and the saved choice are queued in the
+ * dataLayer before the Tag Manager script is added.
  */
 export default function GoogleTagManager() {
   const [liberado, setLiberado] = useState(false);
 
   useEffect(() => {
     if (!GTM_ID) return;
-    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 });
+    gtag("consent", "default", { ...NEGADO, wait_for_update: 500 });
     const aplicar = (c: Consent | null) => {
-      const stats = !!c?.stats;
-      gtag("consent", "update", { analytics_storage: stats ? "granted" : "denied" });
-      if (stats) setLiberado(true);
+      gtag("consent", "update", sinais(c));
+      if (c?.stats || c?.marketing) setLiberado(true);
     };
-    const t = window.setTimeout(() => aplicar(readConsent()), 0);
+    aplicar(readConsent());
     const ouvir = (e: Event) => aplicar((e as CustomEvent<Consent>).detail);
     window.addEventListener(CHANGE_EVENT, ouvir);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener(CHANGE_EVENT, ouvir);
-    };
+    return () => window.removeEventListener(CHANGE_EVENT, ouvir);
   }, []);
 
   if (!GTM_ID || !liberado) return null;

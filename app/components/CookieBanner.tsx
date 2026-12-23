@@ -22,13 +22,21 @@ const CATEGORIAS = [
       ? "Medem como o site é usado para melhorá-lo, por meio do Google Tag Manager e das ferramentas de medição ativadas nele. Só funcionam se você permitir."
       : "Medem como o site é usado para melhorá-lo. Hoje não usamos nenhuma ferramenta desse tipo; se passarmos a usar, só será ativada com a sua autorização.",
   },
+  {
+    chave: "marketing",
+    titulo: "Marketing",
+    texto:
+      "Permitem ao Google Ads medir o resultado dos nossos anúncios e mostrar anúncios da KFK mais adequados a você, em outros sites. Ficam desligados até você permitir.",
+  },
 ] as const;
 
 const botao =
   "inline-flex flex-1 items-center justify-center border px-3 py-3 text-center text-[13px] font-semibold uppercase leading-tight tracking-[0.06em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
-const rejeitar = `${botao} border-ink text-ink hover:bg-ink hover:text-white`;
+// "Rejeitar todos" and "Aceitar todos" share the same look and weight; only "Personalizar" is quieter
+const decidir = `${botao} border-sun bg-sun text-ink hover:border-brand hover:bg-brand hover:text-white`;
+const rejeitar = decidir;
 const personalizar = `${botao} border-neutral-300 text-ink hover:border-ink`;
-const aceitar = `${botao} border-sun bg-sun text-ink hover:border-brand hover:bg-brand hover:text-white`;
+const aceitar = decidir;
 
 function Chave({ ligado, onChange, rotulo, travado = false }: { ligado: boolean; onChange?: (v: boolean) => void; rotulo: string; travado?: boolean }) {
   return (
@@ -55,6 +63,7 @@ export default function CookieBanner() {
   const [jaEscolheu, setJaEscolheu] = useState(false);
   const [funcionais, setFuncionais] = useState(false);
   const [estatisticas, setEstatisticas] = useState(false);
+  const [marketing, setMarketing] = useState(false);
   const caixa = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,6 +76,7 @@ export default function CookieBanner() {
       const c = readConsent();
       setFuncionais(!!c?.functional);
       setEstatisticas(!!c?.stats);
+      setMarketing(!!c?.marketing);
       setJaEscolheu(c !== null);
       setPainel(true);
       setAberto(true);
@@ -84,8 +94,8 @@ export default function CookieBanner() {
 
   if (!aberto) return null;
 
-  const fechar = (functional: boolean, stats: boolean) => {
-    saveConsent({ functional, stats });
+  const fechar = (functional: boolean, stats: boolean, marketing: boolean) => {
+    saveConsent({ functional, stats, marketing });
     setAberto(false);
     setPainel(false);
   };
@@ -115,7 +125,7 @@ export default function CookieBanner() {
       {!painel ? (
         <>
           <p id="cookies-texto" className="mt-3 text-base leading-6 text-neutral-700">
-            Usamos armazenamento no seu navegador para o site funcionar e, só se você permitir, para lembrar preferências e entender o uso. Você pode aceitar, rejeitar ou escolher. Saiba mais na{" "}
+            Usamos armazenamento no seu navegador para o site funcionar e, só se você permitir, para lembrar preferências, entender o uso e medir anúncios. Você pode aceitar, rejeitar ou escolher. Saiba mais na{" "}
             <a href="/politica-de-cookies" className="underline hover:text-brand">
               Política de Cookies
             </a>{" "}
@@ -126,13 +136,13 @@ export default function CookieBanner() {
             .
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-            <button type="button" className={rejeitar} onClick={() => fechar(false, false)}>
+            <button type="button" className={rejeitar} onClick={() => fechar(false, false, false)}>
               Rejeitar todos
             </button>
             <button type="button" className={personalizar} onClick={() => setPainel(true)}>
               Personalizar
             </button>
-            <button type="button" className={aceitar} onClick={() => fechar(true, true)}>
+            <button type="button" className={aceitar} onClick={() => fechar(true, true, true)}>
               Aceitar todos
             </button>
           </div>
@@ -153,20 +163,22 @@ export default function CookieBanner() {
                   <Chave ligado travado rotulo="Necessários, sempre ativos" />
                 ) : c.chave === "functional" ? (
                   <Chave ligado={funcionais} onChange={setFuncionais} rotulo="Cookies funcionais" />
-                ) : (
+                ) : c.chave === "stats" ? (
                   <Chave ligado={estatisticas} onChange={setEstatisticas} rotulo="Cookies de estatísticas" />
+                ) : (
+                  <Chave ligado={marketing} onChange={setMarketing} rotulo="Cookies de marketing" />
                 )}
               </li>
             ))}
           </ul>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-            <button type="button" className={rejeitar} onClick={() => fechar(false, false)}>
+            <button type="button" className={rejeitar} onClick={() => fechar(false, false, false)}>
               Rejeitar todos
             </button>
-            <button type="button" className={personalizar} onClick={() => fechar(funcionais, estatisticas)}>
+            <button type="button" className={personalizar} onClick={() => fechar(funcionais, estatisticas, marketing)}>
               Salvar escolhas
             </button>
-            <button type="button" className={aceitar} onClick={() => fechar(true, true)}>
+            <button type="button" className={aceitar} onClick={() => fechar(true, true, true)}>
               Aceitar todos
             </button>
           </div>

@@ -34,24 +34,27 @@ const secoes: Secao[] = [
             GTM_ID
               ? ["Estatísticas", "Google Tag Manager e ferramentas ativadas nele (como o Google Analytics)", "Medem visitas e uso do site para melhorá-lo. Só são carregados se você permitir “Estatísticas”. Os cookies e a duração dependem da ferramenta e são definidos pelo Google.", "Variam conforme a ferramenta"]
               : ["Estatísticas", "Nenhum hoje", "Hoje não usamos ferramenta de análise. Se isso mudar, ela só será ativada com a sua autorização.", "—"],
+            GTM_ID
+              ? ["Marketing", "Google Ads, por meio do Google Tag Manager (cookies como os _gcl_* e cookies do Google/DoubleClick)", "Medem o resultado dos anúncios da KFK no Google e permitem mostrar anúncios mais adequados a você em outros sites. Só são carregados se você permitir “Marketing”. Os cookies e a duração são definidos pelo Google.", "Variam conforme a ferramenta"]
+              : ["Marketing", "Nenhum hoje", "Hoje não usamos ferramenta de anúncios. Se isso mudar, ela só será ativada com a sua autorização.", "—"],
           ],
         },
       },
-      GTM_ID ? "Não usamos cookies de publicidade nem de rastreamento entre sites sem a sua autorização." : "Não usamos cookies de publicidade nem de rastreamento entre sites.",
+      GTM_ID ? "Cookies de estatísticas e de marketing ficam desligados até você permitir cada categoria. Sem o seu sim, não usamos cookies de publicidade nem de rastreamento entre sites." : "Não usamos cookies de publicidade nem de rastreamento entre sites.",
     ],
   },
   {
     titulo: "Cookies de terceiros",
     blocos: [
       GTM_ID
-        ? "Os únicos cookies de terceiros vêm do Google (Tag Manager e ferramentas de medição), e só se carregam depois que você permite “Estatísticas”. Se você recusar, nada do Google é carregado para medição. Ao tocar em links que levam a outros serviços, como o WhatsApp ou o Google Maps, você sai do nosso site e passam a valer as regras de cookies e privacidade desses serviços."
+        ? "Os únicos cookies de terceiros vêm do Google (Tag Manager, ferramentas de medição e Google Ads), e só se carregam depois que você permite “Estatísticas” ou “Marketing”. “Estatísticas” libera a medição de uso do site; “Marketing” libera a medição e a personalização de anúncios. Se você recusar as duas, nada do Google é carregado. Se você retirar a permissão depois, avisamos o Google na hora e ele deixa de usar esses cookies; os que já estão no seu navegador podem ser apagados nas configurações dele. Ao tocar em links que levam a outros serviços, como o WhatsApp ou o Google Maps, você sai do nosso site e passam a valer as regras de cookies e privacidade desses serviços."
         : "Este site não carrega cookies de terceiros por conta própria. Ao tocar em links que levam a outros serviços, como o WhatsApp ou o Google Maps, você sai do nosso site e passam a valer as regras de cookies e privacidade desses serviços.",
     ],
   },
   {
     titulo: "Como escolher e mudar de ideia",
     blocos: [
-      "Na primeira visita, mostramos um aviso com três opções, todas com o mesmo destaque: aceitar todos, rejeitar todos ou personalizar por categoria. Rejeitar não impede de usar o site.",
+      "Na primeira visita, mostramos um aviso com três opções: aceitar todos, rejeitar todos ou personalizar por categoria (necessários, funcionais, estatísticas e marketing). Aceitar e rejeitar têm o mesmo destaque, e rejeitar não impede de usar o site. As categorias opcionais começam desligadas.",
       <>
         Você pode rever a escolha quando quiser:{" "}
         <PreferenciasCookies className="underline hover:text-brand">abrir as preferências de cookies</PreferenciasCookies>. A escolha vale por 12 meses; depois perguntamos de novo.
@@ -73,7 +76,7 @@ const secoes: Secao[] = [
   },
   {
     titulo: "Mudanças nesta política",
-    blocos: ["Se passarmos a usar novos cookies, atualizamos esta página e voltamos a pedir a sua escolha antes de ativá-los."],
+    blocos: ["Se passarmos a usar novos cookies, atualizamos esta página e voltamos a pedir a sua escolha antes de ativá-los. Em 23 de dezembro de 2026 incluímos a categoria Marketing (Google Ads); por isso, quem já tinha respondido ao aviso volta a ver a pergunta."],
   },
 ];
 
@@ -82,8 +85,8 @@ export default function PoliticaCookiesPage() {
     <LegalPage
       titulo="Política de"
       destaque="Cookies"
-      resumo="Só usamos o necessário para o site funcionar. O resto depende do seu sim, e você muda quando quiser."
-      atualizado="16 de dezembro de 2026"
+      resumo="Só usamos o necessário para o site funcionar. Estatísticas e marketing dependem do seu sim, e você muda quando quiser."
+      atualizado="23 de dezembro de 2026"
       secoes={secoes}
       path="/politica-de-cookies"
     />
